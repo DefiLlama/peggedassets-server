@@ -9,19 +9,48 @@ const AN_DOLA = "0x7fcb7dac61ee35b3d4a51117a7c58d53f0a8a670";
 const MKT_1 = "0xb427fc22561f3963b04202f9bb5bcebd76c14a99";
 const MKT_2 = "0x1111111111111111111111111111111111111111";
 
-test("ethereum unreleased: sums unique FiRM markets from AddMarket logs plus anDOLA", async () => {
+test("ethereum unreleased: pinned FiRM markets plus markets added after the pin, plus anDOLA", async () => {
   const bals: Record<string, string> = {
     [AN_DOLA]: dola(2),
     [MKT_1]: dola(35),
     [MKT_2]: dola(40),
   };
+  let fromBlock = 0;
   const api: any = {
-    getBlock: async () => 21000000,
-    getLogs: async () => [{ market: MKT_1 }, { market: MKT_2 }, { market: MKT_1.toUpperCase() }],
-    multiCall: async ({ calls }: { calls: string[] }) => calls.map((c) => bals[c.toLowerCase()] ?? "0"),
+    getBlock: async () => 26500000,
+    getLogs: async (opts: any) => {
+      fromBlock = opts.fromBlock;
+      return [{ market: MKT_2 }, { market: MKT_1.toUpperCase() }];
+    },
+    multiCall: async ({ calls }: { calls: string[] }) => {
+      assert.equal(new Set(calls).size, calls.length);
+      return calls.map((c) => bals[c.toLowerCase()] ?? "0");
+    },
   };
   const res = await (adapter.ethereum.unreleased as any)(api);
+  assert.equal(fromBlock, 26476186);
   assert.equal(res.peggedUSD, 77);
+});
+
+test("ethereum unreleased: at a historical block uses only markets added by then, without querying logs", async () => {
+  let logsQueried = false;
+  let owners: string[] = [];
+  const api: any = {
+    getBlock: async () => 21311217,
+    getLogs: async () => {
+      logsQueried = true;
+      return [];
+    },
+    multiCall: async ({ calls }: { calls: string[] }) => {
+      owners = calls;
+      return calls.map((c) => (c.toLowerCase() === MKT_1 ? dola(35) : "0"));
+    },
+  };
+  const res = await (adapter.ethereum.unreleased as any)(api);
+  assert.equal(logsQueried, false);
+  assert.ok(owners.includes(MKT_1)); // added at 21311217
+  assert.ok(!owners.includes("0xd68d3a44d46dd50bfeba8cca544717b76e7c4b29")); // added at 21343314
+  assert.equal(res.peggedUSD, 35);
 });
 
 test("ethereum unreleased: before FiRM deployment only checks anDOLA without querying logs", async () => {
