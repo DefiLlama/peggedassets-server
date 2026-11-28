@@ -10,6 +10,7 @@ import { buildFxRateMap, lookupFxRate, pegTypeFxTicker } from "../../src/utils/f
 import { cache } from "../cache";
 import { storeRouteData } from "../file-cache";
 import { chainCacheSlug } from "../utils/cachePath";
+import { servedLastBalance } from "../utils/servedLastBalance";
 
 type TokenBalance = {
   [token: string]: number | undefined;
@@ -76,7 +77,7 @@ async function getPeggedAssetsData() {
     }
     cache.peggedAssetsData[pegged.id] = {
       balances: allBalances,
-      lastBalance
+      lastBalance: servedLastBalance(pegged, lastBalance, allBalances),
     }
   }))
 
