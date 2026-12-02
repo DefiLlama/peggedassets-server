@@ -20,12 +20,12 @@ CURRENT_COMMIT_HASH=$(git rev-parse HEAD)
 echo "$CURRENT_COMMIT_HASH" >  $ROOT_DIR/.current_commit_hash
 
 
-if [ -n "$API_STORAGE_HOST" ]; then
+if [ -n "$API_STORAGEBOX_HOST" ]; then
 
     # Sync cache from storage box to local cache dir
     sshpass -p "$API_STORAGEBOX_PASSWORD" rsync --recursive -az \
-        -e "ssh -p23 -o StrictHostKeyChecking=no" \
-        "$API_STORAGE_HOST:$REMOTE_DIR" "$CACHE_DIR"
+        -e "ssh -p ${API_STORAGEBOX_PORT:-23} -o StrictHostKeyChecking=no" \
+        "$API_STORAGEBOX_HOST:$REMOTE_DIR" "$CACHE_DIR"
     
     # set nodejs port to 5000 and use nginx
     export PORT=5000
@@ -36,8 +36,8 @@ fi
 # start node server
 timeout 6m npx pm2 startOrReload api2/ecosystem.config.js
 
-# nginx: install config and start/reload if API_STORAGE_HOST is set
-if [ -n "$API_STORAGE_HOST" ]; then
+# nginx: install config and start/reload if API_STORAGEBOX_HOST is set
+if [ -n "$API_STORAGEBOX_HOST" ]; then
     NGINX_CONF_SRC="$SCRIPT_DIR/../deploy/nginx.conf"
     NGINX_CONF_DST="/etc/nginx/sites-available/stablecoin-api.conf"
 

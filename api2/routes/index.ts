@@ -6,7 +6,7 @@ import { normalizeChain } from "../../src/utils/normalizeChain";
 import { chainCacheSlug } from "../utils/cachePath";
 
 const ACCEL_PREFIX = '/_internal/cache'
-const behindNginx = !!process.env.API_STORAGE_HOST
+const behindNginx = !!process.env.API_STORAGEBOX_HOST
 
 // express decodes path params (%2f -> /), so only allow chars used by chain labels, token symbols and ids
 // e.g. "Arbitrum Nova", "re.al", "USD+", "ETH:GUSDTQ", "plume-(deprecated)"
