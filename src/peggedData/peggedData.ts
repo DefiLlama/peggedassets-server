@@ -11892,13 +11892,16 @@ export default [
           issued: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
         },
         monad: {
-          issued: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridgedFromETH: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridge: "ccip",
         },
         sonic: {
-          issued: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridgedFromETH: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridge: "ccip",
         },
         avax: {
-          issued: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridgedFromETH: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridge: "ccip",
         },
         xsat: {
           issued: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
