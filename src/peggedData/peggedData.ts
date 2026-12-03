@@ -15389,6 +15389,7 @@ export default [
     auditLinks: ["https://docs.monolith.market/security/audits"],
     twitter: "https://twitter.com/MonolithMarket",
     wiki: null,
+    doublecounted: true,
     chainConfig: {
       chains: {
         ethereum: {
