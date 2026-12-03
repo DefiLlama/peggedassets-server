@@ -15370,4 +15370,31 @@ export default [
       },
     },
   },
+  {
+    id: "500",
+    name: "swanUSD",
+    address: "0x9bf2b2f57a2968a0e81546ed50cbbbb7c9d6e05e",
+    symbol: "SWANUSD",
+    url: "https://www.swanusd.com/",
+    description:
+      "swanUSD is a decentralized stablecoin minted against wstETH collateral on Monolith, the stablecoin-as-a-service protocol built by Inverse Finance, and governed by SwanDAO.",
+    mintRedeemDescription:
+      "Users mint swanUSD by borrowing against wstETH collateral on Monolith, or through the Peg Stability Module against USDS reserves held as sUSDS: 1:1 with no fee until the second half of the immutability window, when a buy fee ramps to a maximum of 1%, and with PSM minting disabled after the October 2030 deadline. swanUSD redeems 1:1 through the PSM for USDS up to the available reserves, and directly against the wstETH collateral of redeemable (free-debt) borrowers.",
+    onCoinGecko: "true",
+    gecko_id: "swanusd",
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "crypto-backed",
+    priceSource: "defillama",
+    auditLinks: ["https://docs.monolith.market/security/audits"],
+    twitter: "https://twitter.com/MonolithMarket",
+    wiki: null,
+    chainConfig: {
+      chains: {
+        ethereum: {
+          issued: ["0x9bf2b2f57a2968a0e81546ed50cbbbb7c9d6e05e"],
+        },
+      },
+    },
+  },
 ] as PeggedAsset[];
