@@ -51,6 +51,9 @@ const chainContracts: ChainContracts = {
   plasma: {
     issued: ["0x3EE196E78d4d4248b849B8E1C7F44C5457FAFD2C"], // Circle-issued native EURC
   },
+  ink: {
+    issued: ["0x7956dB5b0e49d12CF9f1216BBb8f60e2D719A63f"], // Circle-issued native EURC
+  },
 };
 
 async function chainMinted(chain: string, decimals: number) {
@@ -213,6 +216,9 @@ const adapter: PeggedIssuanceAdapter = {
   },
   plasma: {
     minted: chainMinted("plasma", 6),
+  },
+  ink: {
+    minted: chainMinted("ink", 6),
   },
 };
 
