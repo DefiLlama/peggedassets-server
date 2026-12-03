@@ -54,7 +54,10 @@ const chainContracts = {
 const adapter: PeggedIssuanceAdapter = {
   ...addChainExports(chainContracts, {}, { decimals: 6 }),
   solana: {
-    ethereum: solanaMintedOrBridged(["mzerokyEX9TNDoK4o2YZQBDmMzjokAeN6M2g2S3pLJo"]),
+    ethereum: solanaMintedOrBridged([
+      "mzerokyEX9TNDoK4o2YZQBDmMzjokAeN6M2g2S3pLJo",
+      "mzerojk9tg56ebsrEAhfkyc9VgKjTW2zDqp6C5mhjzH", // second Solana M deployment, used by the M0 extensions (wM, XO, USD.infra, USDK, USD+)
+    ]),
   },
   noble: {
     ethereum: nobleUSDNAsBridgedM(),

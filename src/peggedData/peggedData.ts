@@ -11892,13 +11892,16 @@ export default [
           issued: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
         },
         monad: {
-          issued: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridgedFromETH: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridge: "ccip",
         },
         sonic: {
-          issued: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridgedFromETH: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridge: "ccip",
         },
         avax: {
-          issued: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridgedFromETH: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
+          bridge: "ccip",
         },
         xsat: {
           issued: ["0x9f6714C302ffe3c3bAFaf2Ccb44201fF64f6371C"],
@@ -15111,12 +15114,12 @@ export default [
       "alUSDb is the synthetic dollar of Alchemix V3 on Base. It is a separate token from alUSD: it is minted only by the Base Alchemist as debt against USDC deposited into the Alchemix yield vault on Base, and it is not bridged to or from other chains.",
     mintRedeemDescription:
       "Users deposit USDC into the Alchemix yield vault on Base and borrow alUSDb against the vault shares through the Alchemist. alUSDb is burned when a borrower repays, or when a holder stakes it in the Transmuter, which pays out the underlying vault shares at face value after a fixed term (earlier exit pays a fee).",
-    onCoinGecko: "false",
-    gecko_id: "alchemix-usd-base",
+    onCoinGecko: "true",
+    gecko_id: "alchemix-alusdb",
     cmcId: null,
     pegType: "peggedUSD",
     pegMechanism: "crypto-backed",
-    priceSource: "defillama",
+    priceSource: "coingecko",
     auditLinks: ["https://docs.alchemix.fi/user/safety/security"],
     twitter: "https://twitter.com/AlchemixFi",
     wiki: "https://wiki.defillama.com/wiki/Alchemix",
@@ -15227,6 +15230,148 @@ export default [
   },
   {
     id: "495",
+    name: "Wrapped M by M0",
+    address: "0x437cc33344a0B27A429f795ff6B469C72698B291",
+    symbol: "wM",
+    url: "https://www.m0.org/",
+    description:
+      "Wrapped M (wM) is a 1:1 wrapper of M by M0, the stablecoin building block backed by short-term U.S. Treasuries. wM is the M0 extension used across DeFi and as the base asset for other M0-powered stablecoins.",
+    mintRedeemDescription:
+      "wM is minted by locking M in the wM extension contract and redeemed 1:1 for M by unwrapping. M itself is minted by approved M0 minters against eligible off-chain collateral.",
+    onCoinGecko: "true",
+    gecko_id: "wrappedm-by-m0",
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "fiat-backed",
+    priceSource: "defillama",
+    auditLinks: null,
+    twitter: "https://x.com/m0foundation",
+    wiki: "https://dashboard.m0.org/extensions/wm",
+    chainConfig: {
+      chains: {
+        ethereum: {
+          issued: ["0x437cc33344a0B27A429f795ff6B469C72698B291"],
+          unreleased: ["0x4Cbc25559DbBD1272EC5B64c7b5F48a2405e6470"], // UsualM: wraps wM and backs Usual USD0, which is tracked separately
+        },
+        arbitrum: {
+          issued: ["0x437cc33344a0B27A429f795ff6B469C72698B291"],
+        },
+        solana: {
+          issued: ["mzeroXDoBpRVhnEXBra27qzAMdxgpWVY3DzQW7xMVJp"],
+        },
+      },
+    },
+  },
+  {
+    id: "496",
+    name: "XO Cash",
+    address: "solana:xoUSDq85Rjsb6SbUwJyreFgeWQvxdkT7R3c3g7s6p5Y",
+    symbol: "XO",
+    url: "https://www.exodus.com/",
+    description:
+      "XO Cash (XO) is a USD stablecoin issued by MoonPay in partnership with Exodus and built on the M0 platform. It is simple digital cash in the Exodus wallet: send money with a phone number, pay with a card and earn rewards.",
+    mintRedeemDescription:
+      "XO is minted 1:1 against M locked in its M0 extension vault on Solana, with USD reserves managed by MoonPay. Users acquire and redeem XO through Exodus and MoonPay.",
+    onCoinGecko: "true",
+    gecko_id: "xo-cash",
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "fiat-backed",
+    priceSource: "defillama",
+    auditLinks: null,
+    twitter: "https://x.com/exodus",
+    wiki: "https://dashboard.m0.org/stablecoins/xo",
+    chainConfig: {
+      chains: {
+        solana: {
+          issued: ["xoUSDq85Rjsb6SbUwJyreFgeWQvxdkT7R3c3g7s6p5Y"],
+        },
+      },
+    },
+  },
+  {
+    id: "497",
+    name: "USD.infra",
+    address: "solana:dawn7ZUF7h7anFuEsDdAU1Y3HYwikwqNMAENZsQJdNL",
+    symbol: "USD.infra",
+    url: "https://infrastructure.finance/",
+    description:
+      "USD.infra is the settlement dollar of DAWN, an RWA protocol bringing AI and digital infrastructure on-chain. It is built on the M0 platform and is used to settle real-world infrastructure payments on-chain and across DeFi.",
+    mintRedeemDescription:
+      "USD.infra is minted 1:1 against M locked in its M0 extension vault on Solana and redeemed 1:1 for the underlying M.",
+    onCoinGecko: "true",
+    gecko_id: "usd-infra",
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "fiat-backed",
+    priceSource: "defillama",
+    auditLinks: null,
+    twitter: "https://x.com/dawninternet",
+    wiki: "https://dashboard.m0.org/stablecoins/usdinfra",
+    chainConfig: {
+      chains: {
+        solana: {
+          issued: ["dawn7ZUF7h7anFuEsDdAU1Y3HYwikwqNMAENZsQJdNL"],
+        },
+      },
+    },
+  },
+  {
+    id: "498",
+    name: "KAST Dollar",
+    address: "solana:usdkbee86pkLyRmxfFCdkyySpxRb5ndCxVsK2BkRXwX",
+    symbol: "USDK",
+    url: "https://www.kast.xyz",
+    description:
+      "KAST Dollar (USDK) is a digital dollar from KAST, a stablecoin-powered financial platform. It is built on the M0 platform and is used to save, send and spend money around the world, mainly powering payments in the KAST app.",
+    mintRedeemDescription:
+      "USDK is minted 1:1 against M locked in its M0 extension vault on Solana and redeemed 1:1 for the underlying M. KAST users acquire and redeem USDK through the KAST app.",
+    onCoinGecko: "false",
+    gecko_id: "kast-dollar",
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "fiat-backed",
+    priceSource: "defillama",
+    auditLinks: null,
+    twitter: "https://x.com/KASTxyz",
+    wiki: "https://dashboard.m0.org/stablecoins/usdk",
+    chainConfig: {
+      chains: {
+        solana: {
+          issued: ["usdkbee86pkLyRmxfFCdkyySpxRb5ndCxVsK2BkRXwX"],
+        },
+      },
+    },
+  },
+  {
+    id: "499",
+    name: "Coinflow USD",
+    address: "solana:9Qh5igeYVb9ZC6s6BfNaffycTiNTqv9KhL432LdqyT4Y",
+    symbol: "CFUSD",
+    url: "https://coinflow.com/",
+    description:
+      "Coinflow USD (CFUSD) is a U.S. dollar stablecoin issued by Brale for Coinflow, backed by cash and short-term U.S. Treasuries.",
+    mintRedeemDescription:
+      "CFUSD is issued and redeemed 1:1 for U.S. dollars by Brale, with reserves held in cash and short-term U.S. Treasuries.",
+    onCoinGecko: "false",
+    gecko_id: "coinflow-usd",
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "fiat-backed",
+    priceSource: "defillama",
+    auditLinks: null,
+    twitter: "https://x.com/CoinflowLabs",
+    wiki: null,
+    chainConfig: {
+      chains: {
+        solana: {
+          issued: ["9Qh5igeYVb9ZC6s6BfNaffycTiNTqv9KhL432LdqyT4Y"],
+        },
+      },
+    },
+  },
+  {
+    id: "500",
     name: "swanUSD",
     address: "0x9bf2b2f57a2968a0e81546ed50cbbbb7c9d6e05e",
     symbol: "SWANUSD",
