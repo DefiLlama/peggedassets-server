@@ -6888,9 +6888,6 @@ export default [
         era: {
           issued: ["0x0469d9d1dE0ee58fA1153ef00836B9BbCb84c0B6"],
         },
-        sophon: {
-          issued: ["0xC1AA99c3881B26901aF70738A7C217dc32536d36"],
-        },
       },
     },
   },
