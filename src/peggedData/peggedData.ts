@@ -165,6 +165,7 @@ export default [
     auditLinks: ["https://www.certik.org/projects/fraxfinance"],
     twitter: "https://twitter.com/fraxfinance",
     wiki: "https://wiki.defillama.com/wiki/Frax",
+    deprecated: true, // Legacy Frax Dollar: superseded by frxUSD, no longer maintained; 1:1 migration guarantee ended with FIP-430
   },
   {
     id: "7",
