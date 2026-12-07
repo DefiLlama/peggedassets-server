@@ -9396,7 +9396,7 @@ export default [
     gecko_id: "metamask-usd",
     cmcId: "38167",
     pegType: "peggedUSD",
-    pegMechanism: "crypto-backed",
+    pegMechanism: "fiat-backed",
     priceSource: "coingecko",
     auditLinks: ["https://diligence.consensys.io/audits/2025/08/metamask-usd-token/"],
     twitter: "https://x.com/MetaMask",
@@ -9975,7 +9975,7 @@ export default [
     gecko_id: "mantra-usd",
     cmcId: null,
     pegType: "peggedUSD",
-    pegMechanism: "crypto-backed",
+    pegMechanism: "fiat-backed",
     priceSource: "defillama",
     auditLinks: [],
     twitter: "https://x.com/mantraUSD",
@@ -15395,6 +15395,34 @@ export default [
       chains: {
         ethereum: {
           issued: ["0x9bf2b2f57a2968a0e81546ed50cbbbb7c9d6e05e"],
+        },
+      },
+    },
+  },
+  {
+    id: "501",
+    name: "KAST Yield Dollar",
+    address: "solana:usdkyPPxgV7sfNyKb8eDz66ogPrkRXG3wS2FVb6LLUf",
+    symbol: "USDKY",
+    url: "https://www.kast.xyz",
+    description:
+      "USDKy is KAST's yield-accruing digital dollar on Solana, built on the M0 platform. It is a separate M0 extension from KAST Dollar (USDK), backed 1:1 by M held in its own extension vault, with the yield from M's T-bill backing accruing to holders through a rising value per token.",
+    mintRedeemDescription:
+      "USDKy is minted through M0's swap program by burning USDK and moving its M backing from the USDK extension vault into the USDKy vault, and redeemed the same way in reverse. KAST users switch between USDK and USDKy in the KAST app.",
+    onCoinGecko: "false",
+    gecko_id: null,
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "fiat-backed",
+    priceSource: "defillama",
+    auditLinks: null,
+    twitter: "https://x.com/KASTxyz",
+    wiki: "https://www.kast.xyz",
+    yieldBearing: true,
+    chainConfig: {
+      chains: {
+        solana: {
+          issued: ["usdkyPPxgV7sfNyKb8eDz66ogPrkRXG3wS2FVb6LLUf"],
         },
       },
     },
