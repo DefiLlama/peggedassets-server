@@ -11808,6 +11808,12 @@ export default [
         base: {
           issued: ["0x16F93eBC5320C89EfC8701577efe49d14A276a06"],
         },
+        solana: {
+          issued: ["Az9eyxEaiZD9AX4j5nP19Cm79eyfNriTuddMSQmLNEBm"],
+        },
+        tempo: {
+          issued: ["0x20c000000000000000000000d65b4808c85dbb81"],
+        },
       },
     },
   },
