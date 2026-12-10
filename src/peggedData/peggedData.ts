@@ -5584,7 +5584,7 @@ export default [
   {
     id: "191",
     name: "bitSmiley USD",
-    address: "bitlayer:0x07373d112edc4570b46996ad1187bc4ac9fb5ed0",
+    address: "btr:0x07373d112edc4570b46996ad1187bc4ac9fb5ed0",
     symbol: "bitUSD",
     url: "https://www.bitsmiley.io",
     description: "Bitcoin stablecoin based on over-collateralization",
@@ -7198,7 +7198,7 @@ export default [
   {
     id: "242",
     name: "Hermetica USDh",
-    address: "SPN5AKG35QZSK2M8GAMR4AFX45659RJHDW353HSG.usdh-token-v1",
+    address: "stacks:SPN5AKG35QZSK2M8GAMR4AFX45659RJHDW353HSG.usdh-token-v1",
     symbol: "USDH",
     url: "https://app.hermetica.fi/stake",
     description:
@@ -8152,7 +8152,7 @@ export default [
   {
     id: "274",
     name: "Quantoz EURQ",
-    address: "algorand:2768422954",
+    address: "ethereum:0x8df723295214ea6f21026eeeb4382d475f146f9f",
     symbol: "EURQ",
     url: "https://quantozpay.com/",
     description:
@@ -8196,7 +8196,7 @@ export default [
   {
     id: "275",
     name: "Quantoz USDQ",
-    address: "algorand:2768603795",
+    address: "ethereum:0xc83e27f270cce0a3a3a29521173a83f402c1768b",
     symbol: "USDQ",
     url: "https://quantozpay.com/",
     description:
@@ -9087,7 +9087,7 @@ export default [
   {
     id: "302",
     name: "Hylo HYUSD",
-    address: "5YMkXAYccHSGnHn9nob9xEvv6Pvka9DZWH7nTbotTu9E",
+    address: "solana:5YMkXAYccHSGnHn9nob9xEvv6Pvka9DZWH7nTbotTu9E",
     symbol: "HYUSD",
     url: "https://hylo.so/",
     description: "hyUSD is a USD-soft-pegged stablecoin backed by liquid staking tokens (LSTs) and stabilized through a dual-token system with xSOL, liquidation mechanisms, and a stability pool.",
@@ -10256,7 +10256,7 @@ export default [
   {
     id: "342",
     name: "MegaUSD",
-    address: "megaeth:0xEc2AF1C8B110a61fD9C3Fa6a554a031Ca9943926",
+    address: "megaeth:0xFAfDdbb3FC7688494971a79cc65DCa3EF82079E7",
     symbol: "USDM",
     url: "https://www.megaeth.com/",
     description: `MegaETH's native stablecoin.`,
