@@ -15433,4 +15433,31 @@ export default [
       },
     },
   },
+  {
+    id: "502",
+    name: "ONEUSD",
+    address: "cross:0xff42c13d927a6b9265236619161accb227b6d452",
+    symbol: "ONEUSD",
+    url: "https://oneusd.money",
+    description:
+      "ONEUSD is a crypto-backed USD stablecoin on ONEchain (chain ID 612055) backed by delta-neutral basis-trading positions (spot crypto and liquid USD collateral hedged with perpetual futures on centralized exchanges), short-term US Treasury bills, cash & equivalents, and a reserve fund. Holders can stake ONEUSD into stONEUSD, an ERC-4626 vault, to receive the strategy yield through a rising share price.",
+    mintRedeemDescription:
+      "The issuer mints 1 ONEUSD for each USDT added to the backing assets and may mint or burn ONEUSD at its discretion to adjust pool inventory. Users cannot mint or redeem directly with the issuer; they buy and sell ONEUSD on the market (bridging USDT from BNB Chain and swapping on ONEchain), and the issuer does not redeem ONEUSD for fiat or backing assets. Staking ONEUSD into stONEUSD has a 30-day unstaking period.",
+    onCoinGecko: "false",
+    gecko_id: "oneusd",
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "crypto-backed",
+    priceSource: "defillama",
+    auditLinks: null,
+    twitter: "https://x.com/ONEchain_game",
+    wiki: "https://contents.crossdefi.io/white-paper/ONEUSD_Whitepaper_v3.0.pdf",
+    chainConfig: {
+      chains: {
+        cross: {
+          issued: ["0xff42c13d927a6b9265236619161accb227b6d452"],
+        },
+      },
+    },
+  },
 ] as PeggedAsset[];
