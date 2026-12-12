@@ -30,6 +30,7 @@ export async function storeVolumesRoutes() {
   const currencyChainBreakdownItems: Record<string, Record<string, Record<string, number>>> = {};
   
   for (const dailyVolume of Object.values(r2stablecoinVolumeCache)) {
+    if (!Object.keys(dailyVolume?.chains ?? {}).length) continue;
     chainTotalItems[dailyVolume.timestamp] = chainTotalItems[dailyVolume.timestamp] || {};
     chainTokenBreakdownItems[dailyVolume.timestamp] = chainTokenBreakdownItems[dailyVolume.timestamp] || {};
     chainCurrencyBreakdownItems[dailyVolume.timestamp] = chainCurrencyBreakdownItems[dailyVolume.timestamp] || {};
