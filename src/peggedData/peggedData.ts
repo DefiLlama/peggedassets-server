@@ -15433,4 +15433,29 @@ export default [
       },
     },
   },
+  {
+    id: "502",
+    name: "BCHF",
+    address: null,
+    symbol: "BCHF",
+    url: "https://alef.money",
+    description: "BCHF is an on-chain Swiss franc stablecoin issued by Alef Financial (Panama). Backed by ALEF portfolio tokens at minimum 5:1 overcollateralization; outstanding BCHF capped at 20% of ALEF fund assets. Automatic deleveraging protects the peg when markets fall. On-chain address control independently verified by Alpine Audit, Zürich.",
+    mintRedeemDescription: "Deposit ALEF tokens as collateral on alef.money to mint BCHF. Redeem by repaying the minted amount to release collateral.",
+    onCoinGecko: "false",
+    gecko_id: null,
+    cmcId: null,
+    pegType: "peggedCHF",
+    pegMechanism: "crypto-backed",
+    priceSource: "coingecko",
+    auditLinks: ["https://alef.money/alpine-audit-report.pdf"],
+    twitter: "https://x.com/AlefMoney",
+    wiki: "https://alef.money/learn/what-is-bchf",
+    chainConfig: {
+      chains: {
+        solana: {
+          issued: ["HTcbL8x8AZQ7NxWYsxh6hWySN8WtpZXnfysfFCFqU5cY"],
+        },
+      },
+    },
+  },
 ] as PeggedAsset[];
