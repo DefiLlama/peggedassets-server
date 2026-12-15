@@ -2,15 +2,48 @@
 
 ## How to list a new pegged asset
 
-1. Fork this repository.
-2. `npm i` in root folder.
-3. Create folder in `src/adapters/peggedAssets` with the same name as the CoinGecko id for the pegged asset.
-4. In that folder, write an adapter in Typescript and name it index.ts (see below for spec).
-5. In `src/adapters/peggedAssets`, `npm i` and then test your adapter with `npx ts-node test YOURPEGGEDASSET/index peggedXYZ`, where "peggedXYZ" is the key of the balance object returned by your adapter. or `npx ts-node --transpile-only test.ts YOURPEGGEDASSET peggedXYZ`
-6. Import your adapter in `src/adapters/peggedAssets/index.ts` and then add it to the exports.
-7. (Optional) if the pegged asset has a ChainLink price feed or a liquid Uniswap V3 pool, you can add the ChainLink smart contract/Uniswap V3 pool info to `src/adapters/peggedAssets/prices/index.ts`.
+1. Fork this repository and run `npm i` in the root folder.
+2. Add an entry for the asset at the end of `src/peggedData/peggedData.ts` (see [The peggedData entry](#the-peggeddata-entry)). Use the next free `id`; if another open PR already uses it, a maintainer will reassign it at merge.
+3. Tell us where the supply is:
+   - **Most assets:** add an inline `chainConfig` to the entry. It lists the token contracts per chain, and no adapter file is needed.
+   - **Supply that can't be read from contract addresses alone:** write an adapter in `src/adapters/peggedAssets/<folder>/index.ts` (see [Pegged asset adapters](#pegged-asset-adapters)) and set `module: "<folder>"` on the entry. Don't add both: when an entry has a `chainConfig`, the adapter file is never loaded.
+4. If the asset lives on a chain that isn't in `src/adapters/peggedAssets/helper/chains.json` yet, add the chain's DefiLlama key there.
+5. Test it from `src/adapters/peggedAssets` with `npx ts-node --transpile-only test.ts <id> <pegType>`, for example `npx ts-node --transpile-only test.ts 502 peggedUSD`. You can pass the adapter folder instead of the id.
+6. Open the PR, turn on **Allow edits by maintainers**, and fill in the listing form in the PR template. It covers the name, website, logo, description, peg details and links.
 
-After submitting a PR, you can submit basic info about the pegged asset (website, ticker, icon, etc.) in the [Defillama Discord](https://discord.defillama.com/).
+### The peggedData entry
+
+| Field | What to put |
+| --- | --- |
+| `id` | Next free number, as a string. |
+| `name`, `symbol` | As shown on DefiLlama. |
+| `address` | The token address, prefixed with its DefiLlama chain key (`base:0x…`, `solana:<mint>`). Unprefixed `0x` addresses are treated as Ethereum. |
+| `url`, `twitter`, `wiki` | Links. |
+| `description` | What the asset is and what backs it. Keep it factual: no marketing claims. If the reserves are held off-chain and there is no public attestation or reserve report, say so. |
+| `mintRedeemDescription` | Who can mint and redeem, and how. It should match what happens on-chain. |
+| `onCoinGecko`, `gecko_id`, `cmcId` | See [Pricing](#pricing). |
+| `pegType` | `peggedUSD`, `peggedEUR`, … (full list in `src/peggedData/types.ts`). |
+| `pegMechanism` | `fiat-backed`, `crypto-backed` or `algorithmic`. |
+| `priceSource` | Where the market price comes from. See [Pricing](#pricing). |
+| `auditLinks` | Audit reports, if any. |
+| `chainConfig` | Token contracts per chain, for example `{ chains: { base: { issued: ["0x…"], unreleased: ["0x…"] } } }`. Supported keys are documented on the `ChainConfig` type in `src/peggedData/types.ts`. |
+
+### What counts as circulating supply
+
+DefiLlama tracks the supply held by users. Before opening the PR, check where the supply sits:
+
+- **Tokens held by the issuer, or minted to its own wallets** (treasury, team, market-making or reserve wallets) are not circulating. Put those addresses under `unreleased`. If they sit inside a shared contract such as a staking vault, an `unreleased` address can't separate them, and you need a small custom adapter that subtracts them.
+- **Tokens in DEX liquidity pools count as circulating**, even when the issuer provided the liquidity, because anyone can buy them.
+- **Large holders and minters:** if a few wallets hold most of the supply, or any wallet other than the issuer's minting contract has minted, say in the PR who controls them. If a holder is an independent third party, include evidence, such as a signed message from the wallet naming the holder.
+
+A stablecoin can be listed while the issuer still holds most of its supply, as long as some of it circulates: only the circulating part is counted.
+
+### Pricing
+
+Stablecoin prices are stored by `gecko_id`, so **every entry needs a `gecko_id`, even when the asset isn't on CoinGecko**.
+
+- **On CoinGecko:** set `gecko_id` to its CoinGecko id, `onCoinGecko: "true"` and `priceSource: "coingecko"`.
+- **Not on CoinGecko:** set `gecko_id` to a unique placeholder slug, `onCoinGecko: "false"` and `priceSource: "defillama"`. The price is then read from the coins API for `address`. Check `https://coins.llama.fi/prices/current/<chain>:<address>`. If it returns nothing, request pricing with the [token pricing form](https://docs.llama.fi/list-your-project/how-to-request-token-pricing) before the PR can be merged. Without a price, the asset is valued at its peg and depegs won't show.
 
 ## Pegged asset adapters
 
