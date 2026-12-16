@@ -309,7 +309,7 @@ export const chainContracts: ChainContracts = {
     bridgedFromETH: ["0x765277EebeCA2e31912C9946eAe1021199B39C61"], // multichain
   },
   kadena: {
-    bridgeOnETH: ["0x81c2813aa88f66bca1e55838045aaceb72febfc1"], // kinesis (hyperlane collateral router)
+    bridgeOnETH: ["0x3765f3e827f4AB5393c1cb2D85bAcd37664cE8cA", "0x81c2813aa88f66bca1e55838045aaceb72febfc1"], // lago (inactive), kinesis (hyperlane collateral router)
   },
   kardia: {
     bridgedFromETH: ["0x765277EebeCA2e31912C9946eAe1021199B39C61"], // multichain
