@@ -809,10 +809,20 @@ const adapter: PeggedIssuanceAdapter = {
     ),
   },
   kadena: {
-    ethereum: supplyInEthereumBridge(
-      chainContracts.ethereum.issued[0],
-      chainContracts.kadena.bridgeOnETH[0],
-      6
+    ethereum: sumMultipleBalanceFunctions(
+      [
+        supplyInEthereumBridge(
+          chainContracts.ethereum.issued[0],
+          chainContracts.kadena.bridgeOnETH[0],
+          6
+        ),
+        supplyInEthereumBridge(
+          chainContracts.ethereum.issued[0],
+          chainContracts.kadena.bridgeOnETH[1],
+          6
+        ),
+      ],
+      "peggedUSD"
     ),
   },
   kardia: {
