@@ -1775,6 +1775,10 @@ export default {
     bridge: "hyperlane",
     sourceChain: formattedSourceChains.sol,
   },
+  "0x81c2813aa88f66bca1e55838045aaceb72febfc1": {
+    bridge: "hyperlane",
+    sourceChain: formattedSourceChains.eth,
+  },
 } as BridgeMapping;
 
 export const bridgeInfo = {
