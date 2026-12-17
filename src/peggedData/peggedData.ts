@@ -15572,9 +15572,9 @@ export default [
     wiki: null,
     chainConfig: {
       chains: {
-        ethereum: { issued: ["0xb755506531786c8ac63b756bab1ac387bacb0c04"], unreleased: ["0xBA337ee623ad1494721795E779f12457F92165A4"] },
-        base: { issued: ["0xb755506531786c8ac63b756bab1ac387bacb0c04"], unreleased: ["0xBA337ee623ad1494721795E779f12457F92165A4"] },
-        polygon: { issued: ["0xb755506531786c8ac63b756bab1ac387bacb0c04"], unreleased: ["0xBA337ee623ad1494721795E779f12457F92165A4"] },
+        ethereum: { issued: ["0xb755506531786c8ac63b756bab1ac387bacb0c04"] },
+        base: { issued: ["0xb755506531786c8ac63b756bab1ac387bacb0c04"] },
+        polygon: { issued: ["0xb755506531786c8ac63b756bab1ac387bacb0c04"] },
         solana: { issued: ["dngKhBQM3BGvsDHKhrLnjvRKfY5Q7gEnYGToj9Lk8rk"] },
       },
     },
