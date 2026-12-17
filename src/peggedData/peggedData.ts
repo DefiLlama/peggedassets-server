@@ -6892,6 +6892,11 @@ export default [
         sophon: {
           issued: ["0xC1AA99c3881B26901aF70738A7C217dc32536d36"],
         },
+        // USN is burned on Ethereum when bridged out, so Starknet supply is counted as issued there
+        // (bridgedFromETH would subtract it from Ethereum a second time)
+        starknet: {
+          issued: ["0x01e6545cab7ba4ac866768ba5e1bd540893762286ed3fea7f9c02bfa147e135b"],
+        },
       },
     },
   },
