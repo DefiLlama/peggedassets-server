@@ -11174,34 +11174,6 @@ export default [
     module: "usdsui",
   },
   {
-    id: "374",
-    name: "Phoenix USD",
-    address: "0xf3B5B661b92B75C71fA5Aba8Fd95D7514A9CD605",
-    symbol: "phUSD",
-    url: "https://phusd.behodler.io",
-    description:
-      "phUSD is a USD stablecoin on Ethereum backed 1:1 by a basket of yield-bearing stablecoin collateral (DOLA and USDC) held in ERC4626 yield strategies. Deposits earn yield which is streamed to phUSD stakers via the Phlimbo yield farm.",
-    mintRedeemDescription:
-      "phUSD is minted 1:1 by depositing supported stablecoins (DOLA, USDC) through PhusdStableMinter. The underlying stablecoins are routed into ERC4626 yield strategies (AutoDOLA, AutoUSDC). phUSD is not redeemable.",
-    onCoinGecko: "false",
-    gecko_id: "phusd",
-    cmcId: null,
-    pegType: "peggedUSD",
-    pegMechanism: "crypto-backed",
-    priceSource: "defillama",
-    auditLinks: null,
-    twitter: null,
-    wiki: null,
-    doublecounted: true,
-    chainConfig: {
-      chains: {
-        ethereum: {
-          issued: ["0xf3B5B661b92B75C71fA5Aba8Fd95D7514A9CD605"],
-        },
-      },
-    },
-  },
-  {
     id: "375",
     name: "Monet USDmo",
     address: "eden:0x9fa8c4d9f33dcce6eacefb6d5cf9736350a330b1",
