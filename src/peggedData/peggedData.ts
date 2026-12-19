@@ -11173,6 +11173,39 @@ export default [
     twitter: "https://x.com/SuiNetwork",
     module: "usdsui",
   },
+  /**
+   * Phoenix USD (phUSD, id 374) removed from the stablecoins dashboard 2026-12-19 (PR #1059): it does not meet stablecoin criteria.
+   * It is not redeemable, its collateral (~$35k in autoUSD and sDOLA) covers ~36% of the ~96.8k supply because most of the supply was minted as
+   * staking rewards without collateral, and it trades well below $1 (~$0.83).
+   */
+  // {
+  //   id: "374",
+  //   name: "Phoenix USD",
+  //   address: "0xf3B5B661b92B75C71fA5Aba8Fd95D7514A9CD605",
+  //   symbol: "phUSD",
+  //   url: "https://phusd.behodler.io",
+  //   description:
+  //     "phUSD is a USD stablecoin on Ethereum backed 1:1 by a basket of yield-bearing stablecoin collateral (DOLA and USDC) held in ERC4626 yield strategies. Deposits earn yield which is streamed to phUSD stakers via the Phlimbo yield farm.",
+  //   mintRedeemDescription:
+  //     "phUSD is minted 1:1 by depositing supported stablecoins (DOLA, USDC) through PhusdStableMinter. The underlying stablecoins are routed into ERC4626 yield strategies (AutoDOLA, AutoUSDC). phUSD is not redeemable.",
+  //   onCoinGecko: "false",
+  //   gecko_id: "phusd",
+  //   cmcId: null,
+  //   pegType: "peggedUSD",
+  //   pegMechanism: "crypto-backed",
+  //   priceSource: "defillama",
+  //   auditLinks: null,
+  //   twitter: null,
+  //   wiki: null,
+  //   doublecounted: true,
+  //   chainConfig: {
+  //     chains: {
+  //       ethereum: {
+  //         issued: ["0xf3B5B661b92B75C71fA5Aba8Fd95D7514A9CD605"],
+  //       },
+  //     },
+  //   },
+  // },
   {
     id: "375",
     name: "Monet USDmo",
