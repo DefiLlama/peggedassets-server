@@ -49,11 +49,27 @@ export function bridgedSupply(
     const api = await getApi(chain, _api)
     let balances = {} as Balances;
     let assetPegType = pegType ? pegType : ("peggedUSD" as PeggedAssetType);
-    const supplies = await api.multiCall({ abi: "erc20:totalSupply", calls: addresses, });
+    // One unreadable bridge contract must not fail the whole chain read. For example, Astar's
+    // multichain USDC and USDT contracts return empty data for totalSupply() on historical blocks.
+    const supplies = await api.multiCall({
+      abi: "erc20:totalSupply",
+      calls: addresses,
+      permitFailure: true,
+      withMetadata: true,
+    });
+    let succeeded = 0;
     for (let i = 0; i < supplies.length; i++) {
+      if (!supplies[i]?.success || supplies[i].output == null) {
+        console.error(`bridgedSupply: totalSupply failed for ${addresses[i]} on ${chain}`);
+        continue;
+      }
+      succeeded++;
       bridgeName
-        ? sumSingleBalance(balances, assetPegType, supplies[i] / 10 ** decimals, bridgeName, false, bridgedFromChain)
-        : sumSingleBalance(balances, assetPegType, supplies[i] / 10 ** decimals, addresses[i], true);
+        ? sumSingleBalance(balances, assetPegType, supplies[i].output / 10 ** decimals, bridgeName, false, bridgedFromChain)
+        : sumSingleBalance(balances, assetPegType, supplies[i].output / 10 ** decimals, addresses[i], true);
+    }
+    if (addresses.length > 0 && succeeded === 0) {
+      throw new Error(`bridgedSupply: all totalSupply calls failed on ${chain}`);
     }
     return balances;
   };
