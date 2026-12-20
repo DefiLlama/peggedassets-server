@@ -18,6 +18,7 @@ const chainContracts: ChainContracts = {
     issued: ["0x0000000000085d4780B73119b644AE5ecd22b376"],
   },
   bsc: {
+    issued: ["0x40af3827F39D0EAcBF4A168f8D4ee67c121D11c9"],
     bridgedFromETH: ["0x14016e85a25aeb13065688cafb43044c2ef86784"],
   },
   avax: {
@@ -86,41 +87,6 @@ async function tronMinted() {
   };
 }
 
-async function bscMinted() {
-  return async function() {
-    let balances = {} as Balances;
-    /*     const totalSupply = 9 * 10 ** 10; // this is hardcoded because Binance API doesn't seem to give 'token' or 'tokens' info that includes TUSD
-        const responseMint = await retry(
-          async (_bail: any) =>
-            await axios.get(
-              "https://dex.binance.org/api/v1/account/bnb1hn8ym9xht925jkncjpf7lhjnax6z8nv24fv2yq"
-            )
-        );
-        const responseReserve = await retry(
-          async (_bail: any) =>
-            await axios.get(
-              "https://dex.binance.org/api/v1/account/bnb100dxzy02a6k7vysc5g4kk4fqamr7jhjg4m83l0"
-            )
-        );
-        const mintingAccountObj = responseMint.data.balances.filter(
-          (obj: any) => obj.symbol === "TUSDB-888"
-        )[0] ?? { free: 0, frozen: 0};
-        const reserveAccountObj = responseReserve.data.balances.filter(
-          (obj: any) => obj.symbol === "TUSDB-888"
-        )[0] ?? { free: 0, frozen: 0};
-        const circulating =
-          totalSupply -
-          mintingAccountObj.free -
-          reserveAccountObj.free -
-          reserveAccountObj.frozen;
-        if (typeof circulating !== "number") {
-          throw new Error("Binance Chain API for TUSD is broken.");
-        }
-        sumSingleBalance(balances, "peggedUSD", circulating, "issued", false); */
-    return balances;
-  };
-}
-
 async function nearBridged(address: string, decimals: number) {
   return async function() {
     let balances = {} as Balances;
@@ -161,7 +127,7 @@ const adapter: PeggedIssuanceAdapter = {
   },
   */
   bsc: {
-    minted: bscMinted(),
+    minted: chainMinted("bsc"),
     ethereum: bridgedSupply("bsc", 18, chainContracts.bsc.bridgedFromETH),
   },
   avax: {
