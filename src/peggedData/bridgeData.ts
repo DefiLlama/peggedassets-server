@@ -1651,6 +1651,10 @@ export default {
     bridge: "polynetwork",
     sourceChain: formattedSourceChains.eth,
   },
+  "0x818ca2e217e060ad17b7bd0124a483a1f66930a9": {
+    bridge: "polynetwork",
+    sourceChain: formattedSourceChains.eth,
+  },
   "0x94fa70d079d76279e1815ce403e9b985bccc82ac": {
     bridge: "cake",
     sourceChain: formattedSourceChains.eth,

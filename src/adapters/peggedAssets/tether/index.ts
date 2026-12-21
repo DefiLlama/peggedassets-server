@@ -11,6 +11,7 @@ import {
   solanaMintedOrBridged,
   supplyInEthereumBridge,
   terraSupply,
+  zilliqaMintedOrBridged,
 } from "../helper/getSupply";
 import { getTotalSupply as kavaGetTotalSupply } from "../helper/kava";
 import { mixinSupply } from "../helper/mixin";
@@ -924,11 +925,15 @@ const adapter: PeggedIssuanceAdapter = {
   },
   // neo and zilliqa USDT were bridged via PolyNetwork, whose explorer API
   // (explorer.poly.network) was abandoned after the 2023 hack and no longer
-  // resolves. Removed to stop breaking the run.
+  // resolves. Neo has no live source; Zilliqa zUSDT is read on-chain from the
+  // ZRC-2 contract's total supply instead.
   // neo: { ethereum: polyNetworkBridged(4, "Neo", "pnUSDT") },
-  // zilliqa: { ethereum: polyNetworkBridged(18, "Zilliqa", "zUSDT") },
   neo: {},
-  zilliqa: {},
+  zilliqa: {
+    ethereum: zilliqaMintedOrBridged([
+      "0x818ca2e217e060ad17b7bd0124a483a1f66930a9",
+    ]),
+  },
   arbitrum_nova: {
     ethereum: bridgedSupply(
       "arbitrum_nova",
