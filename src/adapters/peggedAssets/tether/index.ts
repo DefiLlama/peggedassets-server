@@ -1085,6 +1085,15 @@ const adapter: PeggedIssuanceAdapter = {
   mantra: {
     ethereum: bridgedSupply("mantra", 6, chainContracts.mantra.bridgedFromETH)
   },
+  anubi: {
+    ethereum: sumMultipleBalanceFunctions(
+      [
+        bridgedSupply("anubi", 6, [chainContracts.anubi.bridgedFromETH[0]]), // Anubis bridged USDT
+        bridgedSupply("anubi", 6, [chainContracts.anubi.bridgedFromETH[1]], "layerzero", "ethereum"), // LayerZero NativeOFT USDT
+      ],
+      "peggedUSD"
+    ),
+  },
 };
 
 export default adapter;

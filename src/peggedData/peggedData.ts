@@ -33,7 +33,7 @@ export default [
     bridgeConfig: {
       lzConfig: {
         symbols: ["USDT0", 'USDT'],
-        excludeChains: ["sei"], // USDT.kava + USDT0 tracked by hand in tether/config.ts (LZ metadata pegs USDT.kava to Ethereum)
+        excludeChains: ["sei", "anubi"], // USDT.kava + USDT0 tracked by hand in tether/config.ts (LZ metadata pegs USDT.kava to Ethereum); Anubis NativeOFT USDT is summed with the bridged USDT in the manual anubi entry
       },
       hyperlaneConfig: {
         // "USD₮0" uses the Unicode Tugrik Sign (U+20AE), NOT ASCII "T". Visually
@@ -135,6 +135,7 @@ export default [
     bridgeConfig: {
       lzConfig: {
         symbols: ["DAI"],
+        excludeChains: ["anubi"], // Anubis NativeOFT DAI is summed with the bridged DAI in the manual anubi entry
       },
       hyperlaneConfig: {
         // Pin to arbitrum: Hyperlane locks DAI collateral on arbitrum, so

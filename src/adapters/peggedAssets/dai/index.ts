@@ -467,6 +467,15 @@ const adapter: PeggedIssuanceAdapter = {
   cardano: {
     ethereum: getCardanoSupply(),
   },
+  anubi: {
+    ethereum: sumMultipleBalanceFunctions(
+      [
+        bridgedSupply("anubi", 18, [chainContracts.anubi.bridgedFromETH[0]]), // Anubis bridged DAI
+        bridgedSupply("anubi", 18, [chainContracts.anubi.bridgedFromETH[1]], "layerzero", "ethereum"), // LayerZero NativeOFT DAI
+      ],
+      "peggedUSD"
+    ),
+  },
 };
 
 export default adapter;
