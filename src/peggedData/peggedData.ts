@@ -4564,6 +4564,8 @@ export default [
     auditLinks: "https://vnx.io/transparency/",
     twitter: "https://x.com/VNX_Global",
     wiki: "https://vnx.gitbook.io/vnx-global",
+    // https://vnx.li/news/strategic-focus-on-supported-blockchains (2026-05-11). Q stays supported for VNXAU and has no VCHF
+    discontinuedChains: ["Avalanche", "Polygon", "Arbitrum", "Fraxtal"],
     chainConfig: {
       chains: {
         ethereum: { issued: ["0x79d4f0232A66c4c91b89c76362016A1707CFBF4f"] },

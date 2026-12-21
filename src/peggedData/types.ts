@@ -65,6 +65,7 @@ export type PeggedAsset = {
   deadFrom?: string;
   doublecounted?: boolean;
   deprecated?: boolean;
+  discontinuedChains?: string[]; // display chain names (as in the API's chainBalances) the issuer once supported the token on but has since dropped; the app marks them, supply is still counted
   yieldBearing?: boolean;
   bridgeConfig?: BridgeConfig;
   module?: string;  // adapter module to use, defaults to gecko_id if not set
