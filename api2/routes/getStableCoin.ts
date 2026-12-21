@@ -2,6 +2,7 @@
 import * as sdk from "@defillama/sdk";
 import peggedAssets from "../../src/peggedData/peggedData";
 import { getPeggedPrice } from "../../src/adapters/peggedAssets/prices";
+import { normalizeChain } from "../../src/utils/normalizeChain";
 import { cache } from "../cache";
 
 type HistoricalTvls = AWS.DynamoDB.DocumentClient.ItemList | undefined;
@@ -23,7 +24,12 @@ export function getStablecoinData(peggedID: string | undefined) {
   const historicalPeggedBalances = balances ?? [];
 
   if (!useHourlyData) replaceLast(historicalPeggedBalances, lastBalancesHourlyRecord);
-  let response = peggedData as any;
+  let response: any = { ...peggedData };
+  if (peggedData.discontinuedChains?.length) {
+    response.discontinuedChains = peggedData.discontinuedChains.map((chain) =>
+      sdk.chainUtils.getChainLabelFromKey(normalizeChain(chain))
+    );
+  }
   response.chainBalances = {};
   const currentChainBalances: { [chain: string]: object } = {};
   response.currentChainBalances = currentChainBalances;
