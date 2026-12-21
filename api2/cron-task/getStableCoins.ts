@@ -157,6 +157,13 @@ function craftProtocolsResponse(
         ...(pegged.deprecated ? { deprecated: true } : {}),
         ...(pegged.yieldBearing ? { yieldBearing: true } : {}),
         ...(pegged.deadFrom ? { deadFrom: pegged.deadFrom } : {}),
+        ...(pegged.discontinuedChains?.length
+          ? {
+              discontinuedChains: pegged.discontinuedChains.map((chain) =>
+                sdk.chainUtils.getChainLabelFromKey(normalizeChain(chain))
+              ),
+            }
+          : {}),
       } as any;
       dataToReturn.price = getPeggedPrice(prices, pegged.gecko_id) ?? null;
       if (pegged.delisted) dataToReturn.delisted = true;
