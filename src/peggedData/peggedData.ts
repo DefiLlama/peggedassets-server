@@ -15440,9 +15440,9 @@ export default [
     symbol: "ONEUSD",
     url: "https://oneusd.money",
     description:
-      "ONEUSD is a crypto-backed USD stablecoin on ONEchain (chain ID 612055) backed by delta-neutral basis-trading positions (spot crypto and liquid USD collateral hedged with perpetual futures on centralized exchanges), short-term US Treasury bills, cash & equivalents, and a reserve fund. Holders can stake ONEUSD into stONEUSD, an ERC-4626 vault, to receive the strategy yield through a rising share price.",
+      "ONEUSD is a crypto-backed USD stablecoin on ONEchain (chain ID 612055) backed by delta-neutral basis-trading positions (spot crypto and liquid USD collateral hedged with perpetual futures on centralized exchanges), short-term US Treasury bills, cash & equivalents, and a reserve fund. Holders can stake ONEUSD into stONEUSD, an ERC-4626 vault, to receive the strategy yield through a rising share price. The backing assets are held off-chain and are not independently verified.",
     mintRedeemDescription:
-      "The issuer mints 1 ONEUSD for each USDT added to the backing assets and may mint or burn ONEUSD at its discretion to adjust pool inventory. Users cannot mint or redeem directly with the issuer; they buy and sell ONEUSD on the market (bridging USDT from BNB Chain and swapping on ONEchain), and the issuer does not redeem ONEUSD for fiat or backing assets. Staking ONEUSD into stONEUSD has a 30-day unstaking period.",
+      "The issuer mints 1 ONEUSD for each USDT added to the backing assets and may mint or burn ONEUSD at its discretion to adjust pool inventory. Minting is restricted to addresses authorized on the ONEUSD Minter contract; the issuer has also granted temporary minting permission for large purchases. Other users cannot mint or redeem with the issuer; they buy and sell ONEUSD on the market (bridging USDT from BNB Chain and swapping on ONEchain), and the issuer does not redeem ONEUSD for fiat or backing assets. Staking ONEUSD into stONEUSD has a 30-day unstaking period.",
     onCoinGecko: "false",
     gecko_id: "oneusd",
     cmcId: null,
