@@ -7590,6 +7590,9 @@ export default [
           unreleased: [
             "0xc98Cb9F53e20AFbbeb75Caf6456eD52D5d7903f6",
             "0x7dE0bbdfCd4A6a956F149bEFcca30D6B5Bc5DA69",
+            // operators since 2026-11-18, the token's operations() and registrar()
+            "0xF0872E2dcc25ff856C085c9304E3ac6101F4e6FF",
+            "0x988405ca90b79493c6a89f50bC0C4f75625b8073",
           ],
         },
         solana: {
@@ -7597,6 +7600,9 @@ export default [
           unreleased: [
             "4N1WwAaSukn7YtRKRArA3Ntp4CfcB1nCiqCDGEjEBhEj",
             "5tg4qRdiXJ7XxYd6KK4UnnNvxgHJqfBUygPqZLwSnhnt",
+            // mint authority since 2026-11-18 and the wallet the old operations key moved its inventory to
+            "A6r1Nrim3kH3aGaJ9BVVW2FMJcCaCW7NH9W6PNoXyUYF",
+            "64RqzZ7NeMjtF2mrjQWTsrSa9EcKTDW3XT9JNuNWXhMR",
           ],
         },
         ripple: {
@@ -9244,6 +9250,9 @@ export default [
           unreleased: [
             "0xc98Cb9F53e20AFbbeb75Caf6456eD52D5d7903f6",
             "0x7dE0bbdfCd4A6a956F149bEFcca30D6B5Bc5DA69",
+            // operators since 2026-11-18, the token's operations() and registrar()
+            "0xF0872E2dcc25ff856C085c9304E3ac6101F4e6FF",
+            "0x988405ca90b79493c6a89f50bC0C4f75625b8073",
           ],
         },
         solana: {
@@ -9251,6 +9260,8 @@ export default [
           unreleased: [
             "4N1WwAaSukn7YtRKRArA3Ntp4CfcB1nCiqCDGEjEBhEj",
             "5tg4qRdiXJ7XxYd6KK4UnnNvxgHJqfBUygPqZLwSnhnt",
+            // mint authority since 2026-11-18
+            "A6r1Nrim3kH3aGaJ9BVVW2FMJcCaCW7NH9W6PNoXyUYF",
           ],
         },
       },
