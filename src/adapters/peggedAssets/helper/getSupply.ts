@@ -391,7 +391,7 @@ function getIssued({
     }
     if (api.chain === "aptos") {
       for (const i of issuedList) {
-        const supply = await aptos.getTokenSupply(i)
+        const supply = await aptos.getTokenSupply(i, api.timestamp)
         sumSingleBalance(balances, pegType, supply, 'issued', false);
       }
       return balances;
