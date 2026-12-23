@@ -2347,9 +2347,9 @@ export default [
     symbol: "LISUSD",
     url: "https://lista.org",
     description:
-      "HAY is a decentralized, unbiased, collateral-backed destablecoin soft-pegged to the US Dollar.",
+      "lisUSD (formerly HAY) is a decentralized, collateral-backed stablecoin soft-pegged to the US Dollar, issued by Lista DAO (formerly Helio Protocol).",
     mintRedeemDescription:
-      "Using the Helio app, users mint HAY by depositing BNB into a vault. When the loan is repaid to retrieve the collateral, the paid back HAY is burned.",
+      "lisUSD was minted by depositing collateral such as BNB into a Lista CDP vault; when the loan is repaid to retrieve the collateral, the repaid lisUSD is burned. New CDP deposits and borrows are closed on-chain (checked 2026-12-23).",
     onCoinGecko: "true",
     gecko_id: "helio-protocol-hay",
     cmcId: "21330",
