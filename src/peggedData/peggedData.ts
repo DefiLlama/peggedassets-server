@@ -7918,6 +7918,7 @@ export default [
         },
       },
     },
+    deadUrl: true,
   },
   {
     id: "266",
