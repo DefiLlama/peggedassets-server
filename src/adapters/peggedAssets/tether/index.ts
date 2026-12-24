@@ -3,9 +3,11 @@ import { ChainApi, chains } from "@defillama/sdk";
 import { getTotalSupply as aptosGetTotalSupply, function_view } from "../helper/aptos";
 import { getTetherTransparency, sumMultipleBalanceFunctions, sumSingleBalance } from "../helper/generalUtil";
 import {
+  ANUBIS_BRIDGES,
   algorandGetBalance,
   algorandGetTotalSupply,
   bridgedSupply,
+  supplyLockedInBridge,
   getApi,
   osmosisSupply,
   solanaMintedOrBridged,
@@ -1084,6 +1086,18 @@ const adapter: PeggedIssuanceAdapter = {
   },
   mantra: {
     ethereum: bridgedSupply("mantra", 6, chainContracts.mantra.bridgedFromETH)
+  },
+  anubi: {
+    // Bridged USDT is minted 1:1 against the Anubis bridge reserves on each source chain
+    ethereum: sumMultipleBalanceFunctions(
+      [
+        supplyLockedInBridge("ethereum", "0xdAC17F958D2ee523a2206206994597C13D831ec7", ANUBIS_BRIDGES, 6, "anubis"),
+        bridgedSupply("anubi", 6, chainContracts.anubi.bridgedFromETH, "layerzero", "ethereum"), // LayerZero NativeOFT
+      ],
+      "peggedUSD"
+    ),
+    bsc: supplyLockedInBridge("bsc", "0x55d398326f99059fF775485246999027B3197955", ANUBIS_BRIDGES, 18, "anubis"),
+    polygon: supplyLockedInBridge("polygon", "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", ANUBIS_BRIDGES, 6, "anubis"),
   },
 };
 

@@ -605,4 +605,9 @@ export const chainContracts: ChainContracts = {
       "0x8a2b28364102bea189d99a475c494330ef2bdd0b", // HydraOFT USDC.e (Stargate), wired by hand since 0g is in lzConfig.excludeChains
     ],
   },
+  anubi: {
+    bridgedFromETH: [
+      "0x283b21431130544d8de08756313ef06a38a2a81e", // LayerZero NativeOFT USDC
+    ],
+  },
 };

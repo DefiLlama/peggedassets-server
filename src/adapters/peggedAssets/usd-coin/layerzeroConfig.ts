@@ -9,7 +9,6 @@ const layerzeroConfig: LayerZeroConfig = {
   sourceChain: "ethereum",
   tokens: [
     { chain: "abstract", address: "0x84a71ccd554cc1b02749b35d22f684cc8ec987e1", decimals: 6 }, // HydraOFT USDC.e (lz:abstract)
-    { chain: "anubi", address: "0x283b21431130544d8de08756313ef06a38a2a81e", decimals: 6 }, // NativeOFT USDC (lz:anubis)
     { chain: "ap3x", address: "0x8a2b28364102bea189d99a475c494330ef2bdd0b", decimals: 6 }, // HydraOFT USDC.e (lz:apexfusionnexus)
     { chain: "apechain", address: "0xf1815bd50389c46847f0bda824ec8da914045d14", decimals: 6 }, // HydraOFT USDC.e (lz:ape)
     { chain: "arbitrum", address: "0xaf88d065e77c8cc2239327c5edb3a432268e5831", decimals: 6 }, // ERC20 USDC (lz:arbitrum)

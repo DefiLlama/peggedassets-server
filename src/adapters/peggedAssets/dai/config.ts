@@ -221,4 +221,9 @@ export const chainContracts: ChainContracts = {
   cardano: {
     bridgedFromETH: ["25c5de5f5b286073c593edfd77b48abc7a48e5a4f3d4cd9d428ff935444149"],
   },
+  anubi: {
+    bridgedFromETH: [
+      "0x9ab7638f85ecfb449cef84d11e2da69694b3b792", // LayerZero NativeOFT DAI
+    ],
+  },
 };

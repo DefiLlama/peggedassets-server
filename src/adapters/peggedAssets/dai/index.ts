@@ -4,7 +4,9 @@ import {
   sumSingleBalance,
 } from "../helper/generalUtil";
 import {
+  ANUBIS_BRIDGES,
   bridgedSupply,
+  supplyLockedInBridge,
   supplyInEthereumBridge,
   solanaMintedOrBridged,
   terraSupply,
@@ -466,6 +468,18 @@ const adapter: PeggedIssuanceAdapter = {
   },
   cardano: {
     ethereum: getCardanoSupply(),
+  },
+  anubi: {
+    // Bridged DAI is minted 1:1 against the Anubis bridge reserves on each source chain
+    ethereum: sumMultipleBalanceFunctions(
+      [
+        supplyLockedInBridge("ethereum", "0x6B175474E89094C44Da98b954EedeAC495271d0F", ANUBIS_BRIDGES, 18, "anubis"),
+        bridgedSupply("anubi", 18, chainContracts.anubi.bridgedFromETH, "layerzero", "ethereum"), // LayerZero NativeOFT
+      ],
+      "peggedUSD"
+    ),
+    bsc: supplyLockedInBridge("bsc", "0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3", ANUBIS_BRIDGES, 18, "anubis"),
+    polygon: supplyLockedInBridge("polygon", "0x8f3Cf7ad23Cd3CaDbD9735AFf958023239c6A063", ANUBIS_BRIDGES, 18, "anubis"),
   },
 };
 
