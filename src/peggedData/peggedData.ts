@@ -15666,7 +15666,7 @@ export default [
         assetchain: { issued: ["0x7923C0f6FA3d1BA6EAFCAedAaD93e737Fd22FC4F"] },
         solana: { issued: ["3jiqwBQVRC5zRwHyqvnkQurebJ5RNxg3F5fXMwaxgkv8"] },
         ethereum: { issued: ["0x17cdb2a01e7a34cbb3dd4b83260b05d0274c8dab"] },
-        base: { issued: ["0xc930784d6e14e2fc2a1f49be1068dc40f24762d3"] },
+        base: { issued: ["0x46c85152bfe9f96829aa94755d9f915f9b10ef5f"] },
         polygon: { issued: ["0x52828daa48c1a9a06f37500882b42daf0be04c3b"] },
       },
     },
