@@ -6,6 +6,7 @@ import {
   sumSingleBalance,
 } from "../helper/generalUtil";
 import {
+  ANUBIS_BRIDGES,
   algorandGetBalance,
   algorandGetTotalSupply,
   bridgedSupply,
@@ -16,6 +17,7 @@ import {
   solanaMintedOrBridged,
   supplyInArbitrumBridge,
   supplyInEthereumBridge,
+  supplyLockedInBridge,
   terraSupply
 } from "../helper/getSupply";
 import { getTotalSupply as kavaGetTotalSupply } from "../helper/kava";
@@ -1130,6 +1132,18 @@ const adapter: PeggedIssuanceAdapter = {
       ],
       "peggedUSD"
     ),
+  },
+  anubi: {
+    // Bridged USDC is minted 1:1 against the Anubis bridge reserves on each source chain
+    ethereum: sumMultipleBalanceFunctions(
+      [
+        supplyLockedInBridge("ethereum", "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", ANUBIS_BRIDGES, 6, "anubis"),
+        bridgedSupply("anubi", 6, chainContracts.anubi.bridgedFromETH, "layerzero", "ethereum"), // LayerZero NativeOFT
+      ],
+      "peggedUSD"
+    ),
+    bsc: supplyLockedInBridge("bsc", "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", ANUBIS_BRIDGES, 18, "anubis"),
+    polygon: supplyLockedInBridge("polygon", "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", ANUBIS_BRIDGES, 6, "anubis"),
   },
 };
 

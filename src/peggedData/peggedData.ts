@@ -33,7 +33,7 @@ export default [
     bridgeConfig: {
       lzConfig: {
         symbols: ["USDT0", 'USDT'],
-        excludeChains: ["sei"], // USDT.kava + USDT0 tracked by hand in tether/config.ts (LZ metadata pegs USDT.kava to Ethereum)
+        excludeChains: ["sei", "anubi"], // USDT.kava + USDT0 tracked by hand in tether/config.ts (LZ metadata pegs USDT.kava to Ethereum); Anubis NativeOFT USDT is summed with the bridged USDT in the manual anubi entry
       },
       hyperlaneConfig: {
         // "USD₮0" uses the Unicode Tugrik Sign (U+20AE), NOT ASCII "T". Visually
@@ -65,7 +65,7 @@ export default [
     bridgeConfig: {
       lzConfig: {
         symbols: ["USDC", 'USDC.e'],
-        excludeChains: ["aurora", "0g"], // Aurora USDC is Near-native USDC bridged over; tracked as bridgedFromNear in usd-coin/config.ts. 0g: CCIP USDC.e + Stargate OFT tracked by hand in usd-coin/config.ts
+        excludeChains: ["aurora", "0g", "anubi"], // Aurora USDC is Near-native USDC bridged over; tracked as bridgedFromNear in usd-coin/config.ts. 0g: CCIP USDC.e + Stargate OFT tracked by hand in usd-coin/config.ts. Anubis NativeOFT USDC is summed with the bridged USDC in the manual anubi entry
       },
       hyperlaneConfig: {
         // Default matching by gecko_id "usd-coin" and symbol "USDC".
@@ -135,6 +135,7 @@ export default [
     bridgeConfig: {
       lzConfig: {
         symbols: ["DAI"],
+        excludeChains: ["anubi"], // Anubis NativeOFT DAI is summed with the bridged DAI in the manual anubi entry
       },
       hyperlaneConfig: {
         // Pin to arbitrum: Hyperlane locks DAI collateral on arbitrum, so
@@ -4564,6 +4565,8 @@ export default [
     auditLinks: "https://vnx.io/transparency/",
     twitter: "https://x.com/VNX_Global",
     wiki: "https://vnx.gitbook.io/vnx-global",
+    // https://vnx.li/news/strategic-focus-on-supported-blockchains (2026-05-11). Q stays supported for VNXAU and has no VCHF
+    discontinuedChains: ["avax", "polygon", "arbitrum", "fraxtal"],
     chainConfig: {
       chains: {
         ethereum: { issued: ["0x79d4f0232A66c4c91b89c76362016A1707CFBF4f"] },
@@ -7913,6 +7916,7 @@ export default [
         },
       },
     },
+    deadUrl: true,
   },
   {
     id: "266",
@@ -15659,7 +15663,7 @@ export default [
         assetchain: { issued: ["0x7923C0f6FA3d1BA6EAFCAedAaD93e737Fd22FC4F"] },
         solana: { issued: ["3jiqwBQVRC5zRwHyqvnkQurebJ5RNxg3F5fXMwaxgkv8"] },
         ethereum: { issued: ["0x17cdb2a01e7a34cbb3dd4b83260b05d0274c8dab"] },
-        base: { issued: ["0xc930784d6e14e2fc2a1f49be1068dc40f24762d3"] },
+        base: { issued: ["0x46c85152bfe9f96829aa94755d9f915f9b10ef5f"] },
         polygon: { issued: ["0x52828daa48c1a9a06f37500882b42daf0be04c3b"] },
       },
     },

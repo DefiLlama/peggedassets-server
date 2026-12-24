@@ -127,6 +127,17 @@ test("L2: timestamps before the reserve was first funded skip the call (token ma
   assert.equal((await adapter.monad.unreleased(atFunding)).peggedUSD, 50);
 });
 
+test("L2: Avalanche reserve inventory is excluded and pre-funding timestamps are skipped", async () => {
+  const api = mockApi((abi, target, params) =>
+    abi === "erc20:balanceOf" && target === "0xfc421aD3C883Bf9E7C4f42dE845C4e4405799e73" && params[0] === "0x15f22f39FD7b3612840cF0De49b6f9C4879Aa642"
+      ? gho(45).toString() : new Error(`unexpected ${abi} ${target}`), { timestamp: 1796482060 });
+  const res = await adapter.avax.unreleased(api);
+  assert.equal(res.peggedUSD, 45);
+  assert.equal(api.log.length, 1);
+  const before = mockApi(() => new Error("must not be called"), { timestamp: 1796482060 - 1 });
+  assert.deepEqual(await adapter.avax.unreleased(before), {});
+});
+
 test("bridged L2 supply is still reported per chain from the CCIP token", () => {
   for (const chain of ["arbitrum", "base", "avax", "xdai", "ink", "mantle", "monad", "plasma", "xlayer"])
     assert.equal(typeof adapter[chain].ethereum, "function", chain);

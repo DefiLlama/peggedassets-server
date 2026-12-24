@@ -8,7 +8,7 @@
 //    into the remote GhoReserve). GSMs draw from it with use() when a user sells USDC/USDT and
 //    return it with restore() when a user buys the asset back, so the reserve balance is GHO no
 //    user holds and no exogenous asset backs. Verified: balanceOf(reserve) + sum(getUsed(entity))
-//    equals the amount funded into each reserve (ETH 310M, Arbitrum/Monad/Plasma 50M each).
+//    equals the amount funded into each reserve (ETH 310M, Arbitrum/Monad/Plasma 50M each, Avalanche 65M).
 //
 // 2. GhoDirectMinter -> Aave v3 pool. The minter mints GHO and supplies it to an Aave market
 //    (Core, Prime/Lido, Horizon); it only becomes collateral-backed when a borrower takes it out.
@@ -52,6 +52,7 @@ const chainContracts = {
 const GHO_RESERVES: { [chain: string]: { token: string; reserve: string; fundedFrom?: number } } = {
   ethereum: { token: GHO, reserve: "0x54C58157DeF387A880AE62332D1445f03adbE7E9" },
   arbitrum: { token: chainContracts.arbitrum.bridgedFromETH[0], reserve: "0xC912D64F9F649897dC0244da3835869d410d053e", fundedFrom: 1784397603 }, // block 485226637
+  avax: { token: chainContracts.avax.bridgedFromETH[0], reserve: "0x15f22f39FD7b3612840cF0De49b6f9C4879Aa642", fundedFrom: 1796482060 }, // block 102298125
   monad: { token: chainContracts.monad.bridgedFromETH[0], reserve: "0x307707A53Cb51670a8bcC8a2808A349C65E1Fb92", fundedFrom: 1785960902 }, // block 93439819
   plasma: { token: chainContracts.plasma.bridgedFromETH[0], reserve: "0x6aC541605b0317dE076C9FeC2842902c844dEa74", fundedFrom: 1772636281 }, // block 15704523
 };

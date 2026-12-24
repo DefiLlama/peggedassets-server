@@ -14,20 +14,25 @@ const chainContracts = {
   ethereum: {
     issued: [USDS],
   },
+  // Base, Optimism, Unichain and Arbitrum USDS are minted by SkyLink against USDS locked in L1 escrows
   base: {
-    issued: ["0x820c137fa70c8691f0e44dc420a5e53c168921dc"],
+    bridgedFromETH: ["0x820c137fa70c8691f0e44dc420a5e53c168921dc"],
+    bridge: "base",
   },
   arbitrum: {
     bridgedFromETH: ["0x6491c05A82219b8D1479057361ff1654749b876b"],
+    bridge: "arbitrum",
   },
   optimism: {
-    issued: ["0x4F13a96EC5C4Cf34e442b46Bbd98a0791F20edC3"],
+    bridgedFromETH: ["0x4F13a96EC5C4Cf34e442b46Bbd98a0791F20edC3"],
+    bridge: "optimism",
   },
   unichain: {
-    issued: ["0x7E10036Acc4B56d4dFCa3b77810356CE52313F9C"],
+    bridgedFromETH: ["0x7E10036Acc4B56d4dFCa3b77810356CE52313F9C"],
   },
   solana: {
     bridgedFromETH: ["USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA"],
+    bridge: "layerzero",
   },
 };
 

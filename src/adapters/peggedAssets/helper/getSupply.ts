@@ -85,36 +85,39 @@ export function bridgedSupplySubtractReserve(
   };
 }
 
-export function supplyInEthereumBridge(
+// Anubis bridge contracts (same addresses on Ethereum, BSC and Polygon)
+export const ANUBIS_BRIDGES = ["0x250ba4e73a365cefdd170a2b1ff9fc03097d64f3", "0x8932fe7726C1EE743F662f485C3e5a5D1D595F71"];
+
+// `target` locked in bridge contracts (`owners`) on `chain`, for tokens minted 1:1 against it elsewhere.
+// Without `bridgeName`, the bridge and source chain are looked up in bridgeMapping by owner address.
+export function supplyLockedInBridge(
+  chain: string,
   target: string,
-  owner: string,
+  owners: string[],
   decimals: number,
-  pegType?: PeggedAssetType
+  bridgeName?: string,
+  pegType: PeggedAssetType = "peggedUSD"
 ) {
   return async function (_api: ChainApi) {
-    const api = await getApi('ethereum', _api)
-    let balances = {} as Balances;
-    let assetPegType = pegType ? pegType : ("peggedUSD" as PeggedAssetType);
-    const bridged = await api.call({ abi: 'erc20:balanceOf', target: target, params: owner, })
-    sumSingleBalance(balances, assetPegType, bridged / 10 ** decimals, owner, true);
+    const api = await getApi(chain, _api)
+    const balances = {} as Balances;
+    const locked = await api.multiCall({ abi: 'erc20:balanceOf', target, calls: owners })
+    owners.forEach((owner, i) => {
+      const amount = locked[i] / 10 ** decimals;
+      bridgeName
+        ? sumSingleBalance(balances, pegType, amount, bridgeName, false, chain)
+        : sumSingleBalance(balances, pegType, amount, owner, true);
+    });
     return balances;
   };
 }
 
-export function supplyInArbitrumBridge(
-  target: string,
-  owner: string,
-  decimals: number,
-  pegType?: PeggedAssetType
-) {
-  return async function (_api: ChainApi) {
-    const api = await getApi('arbitrum', _api)
-    let balances = {} as Balances;
-    let assetPegType = pegType ? pegType : ("peggedUSD" as PeggedAssetType);
-    const bridged = await api.call({ abi: 'erc20:balanceOf', target: target, params: owner, })
-    sumSingleBalance(balances, assetPegType, bridged / 10 ** decimals, owner, true);
-    return balances;
-  };
+export function supplyInEthereumBridge(target: string, owner: string, decimals: number, pegType?: PeggedAssetType) {
+  return supplyLockedInBridge("ethereum", target, [owner], decimals, undefined, pegType);
+}
+
+export function supplyInArbitrumBridge(target: string, owner: string, decimals: number, pegType?: PeggedAssetType) {
+  return supplyLockedInBridge("arbitrum", target, [owner], decimals, undefined, pegType);
 }
 
 export function supplyInSolanaBridge(
@@ -391,7 +394,7 @@ function getIssued({
     }
     if (api.chain === "aptos") {
       for (const i of issuedList) {
-        const supply = await aptos.getTokenSupply(i)
+        const supply = await aptos.getTokenSupply(i, api.timestamp)
         sumSingleBalance(balances, pegType, supply, 'issued', false);
       }
       return balances;
