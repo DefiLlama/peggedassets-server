@@ -85,6 +85,9 @@ export function bridgedSupplySubtractReserve(
   };
 }
 
+// Anubis bridge contracts (same addresses on Ethereum, BSC and Polygon)
+export const ANUBIS_BRIDGES = ["0x250ba4e73a365cefdd170a2b1ff9fc03097d64f3", "0x8932fe7726C1EE743F662f485C3e5a5D1D595F71"];
+
 // `target` locked in bridge contracts (`owners`) on `chain`, for tokens minted 1:1 against it elsewhere.
 // Without `bridgeName`, the bridge and source chain are looked up in bridgeMapping by owner address.
 export function supplyLockedInBridge(
