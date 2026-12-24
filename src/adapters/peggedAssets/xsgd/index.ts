@@ -16,6 +16,12 @@ const chainContracts: ChainContracts = {
     },
     polygon: {
       issued: ["0xdc3326e71d45186f113a2f448984ca0e8d201995"]
+    },
+    base: {
+      issued: ["0x0a4c9cb2778ab3302996a34befcf9a8bc288c33b"]
+    },
+    solana: {
+      issued: ["71S9cppWipeUEQDFngYwxjoxB6Sz1MUqX72byLsVYJqy"]
     }
 };
 
