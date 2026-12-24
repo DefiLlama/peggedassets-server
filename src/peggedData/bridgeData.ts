@@ -2022,7 +2022,6 @@ export const bridgeInfo = {
   },
   anubis: {
     name: "Anubis Bridge",
-    link: "https://app.anubisbridge.com/",
   },
   layerzero: {
     name: "LayerZero",

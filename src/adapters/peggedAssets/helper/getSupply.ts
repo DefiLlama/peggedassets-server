@@ -85,55 +85,36 @@ export function bridgedSupplySubtractReserve(
   };
 }
 
-export function supplyInEthereumBridge(
-  target: string,
-  owner: string,
-  decimals: number,
-  pegType?: PeggedAssetType
-) {
-  return async function (_api: ChainApi) {
-    const api = await getApi('ethereum', _api)
-    let balances = {} as Balances;
-    let assetPegType = pegType ? pegType : ("peggedUSD" as PeggedAssetType);
-    const bridged = await api.call({ abi: 'erc20:balanceOf', target: target, params: owner, })
-    sumSingleBalance(balances, assetPegType, bridged / 10 ** decimals, owner, true);
-    return balances;
-  };
-}
-
-// `target` locked in bridge contracts (`owners`) on the source chain `chain`, for tokens minted 1:1 against it elsewhere
+// `target` locked in bridge contracts (`owners`) on `chain`, for tokens minted 1:1 against it elsewhere.
+// Without `bridgeName`, the bridge and source chain are looked up in bridgeMapping by owner address.
 export function supplyLockedInBridge(
   chain: string,
   target: string,
   owners: string[],
   decimals: number,
-  bridgeName: string,
+  bridgeName?: string,
   pegType: PeggedAssetType = "peggedUSD"
 ) {
   return async function (_api: ChainApi) {
     const api = await getApi(chain, _api)
     const balances = {} as Balances;
     const locked = await api.multiCall({ abi: 'erc20:balanceOf', target, calls: owners })
-    const total = locked.reduce((sum: number, bal: any) => sum + Number(bal), 0) / 10 ** decimals;
-    sumSingleBalance(balances, pegType, total, bridgeName, false, chain);
+    owners.forEach((owner, i) => {
+      const amount = locked[i] / 10 ** decimals;
+      bridgeName
+        ? sumSingleBalance(balances, pegType, amount, bridgeName, false, chain)
+        : sumSingleBalance(balances, pegType, amount, owner, true);
+    });
     return balances;
   };
 }
 
-export function supplyInArbitrumBridge(
-  target: string,
-  owner: string,
-  decimals: number,
-  pegType?: PeggedAssetType
-) {
-  return async function (_api: ChainApi) {
-    const api = await getApi('arbitrum', _api)
-    let balances = {} as Balances;
-    let assetPegType = pegType ? pegType : ("peggedUSD" as PeggedAssetType);
-    const bridged = await api.call({ abi: 'erc20:balanceOf', target: target, params: owner, })
-    sumSingleBalance(balances, assetPegType, bridged / 10 ** decimals, owner, true);
-    return balances;
-  };
+export function supplyInEthereumBridge(target: string, owner: string, decimals: number, pegType?: PeggedAssetType) {
+  return supplyLockedInBridge("ethereum", target, [owner], decimals, undefined, pegType);
+}
+
+export function supplyInArbitrumBridge(target: string, owner: string, decimals: number, pegType?: PeggedAssetType) {
+  return supplyLockedInBridge("arbitrum", target, [owner], decimals, undefined, pegType);
 }
 
 export function supplyInSolanaBridge(
