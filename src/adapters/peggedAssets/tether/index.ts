@@ -6,6 +6,7 @@ import {
   algorandGetBalance,
   algorandGetTotalSupply,
   bridgedSupply,
+  supplyLockedInBridge,
   getApi,
   osmosisSupply,
   solanaMintedOrBridged,
@@ -549,6 +550,9 @@ async function elrondBridged(tokenID: string, decimals: number) {
   };
 }
 
+// Anubis bridge contracts (same addresses on Ethereum, BSC and Polygon)
+const ANUBIS_BRIDGES = ["0x250ba4e73a365cefdd170a2b1ff9fc03097d64f3", "0x8932fe7726C1EE743F662f485C3e5a5D1D595F71"];
+
 const adapter: PeggedIssuanceAdapter = {
   ethereum: {
     minted: chainMinted("ethereum", 6),
@@ -1086,13 +1090,16 @@ const adapter: PeggedIssuanceAdapter = {
     ethereum: bridgedSupply("mantra", 6, chainContracts.mantra.bridgedFromETH)
   },
   anubi: {
+    // Bridged USDT is minted 1:1 against the Anubis bridge reserves on each source chain
     ethereum: sumMultipleBalanceFunctions(
       [
-        bridgedSupply("anubi", 6, [chainContracts.anubi.bridgedFromETH[0]]), // Anubis bridged USDT
-        bridgedSupply("anubi", 6, [chainContracts.anubi.bridgedFromETH[1]], "layerzero", "ethereum"), // LayerZero NativeOFT USDT
+        supplyLockedInBridge("ethereum", "0xdAC17F958D2ee523a2206206994597C13D831ec7", ANUBIS_BRIDGES, 6, "anubis"),
+        bridgedSupply("anubi", 6, chainContracts.anubi.bridgedFromETH, "layerzero", "ethereum"), // LayerZero NativeOFT
       ],
       "peggedUSD"
     ),
+    bsc: supplyLockedInBridge("bsc", "0x55d398326f99059fF775485246999027B3197955", ANUBIS_BRIDGES, 18, "anubis"),
+    polygon: supplyLockedInBridge("polygon", "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", ANUBIS_BRIDGES, 6, "anubis"),
   },
 };
 

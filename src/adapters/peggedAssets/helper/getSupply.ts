@@ -101,6 +101,25 @@ export function supplyInEthereumBridge(
   };
 }
 
+// `target` locked in bridge contracts (`owners`) on the source chain `chain`, for tokens minted 1:1 against it elsewhere
+export function supplyLockedInBridge(
+  chain: string,
+  target: string,
+  owners: string[],
+  decimals: number,
+  bridgeName: string,
+  pegType: PeggedAssetType = "peggedUSD"
+) {
+  return async function (_api: ChainApi) {
+    const api = await getApi(chain, _api)
+    const balances = {} as Balances;
+    const locked = await api.multiCall({ abi: 'erc20:balanceOf', target, calls: owners })
+    const total = locked.reduce((sum: number, bal: any) => sum + Number(bal), 0) / 10 ** decimals;
+    sumSingleBalance(balances, pegType, total, bridgeName, false, chain);
+    return balances;
+  };
+}
+
 export function supplyInArbitrumBridge(
   target: string,
   owner: string,

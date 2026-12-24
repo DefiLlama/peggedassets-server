@@ -5,6 +5,7 @@ import {
 } from "../helper/generalUtil";
 import {
   bridgedSupply,
+  supplyLockedInBridge,
   supplyInEthereumBridge,
   solanaMintedOrBridged,
   terraSupply,
@@ -204,6 +205,9 @@ async function kavaBridged() {
     return balances;
   };
 }
+
+// Anubis bridge contracts (same addresses on Ethereum, BSC and Polygon)
+const ANUBIS_BRIDGES = ["0x250ba4e73a365cefdd170a2b1ff9fc03097d64f3", "0x8932fe7726C1EE743F662f485C3e5a5D1D595F71"];
 
 const adapter: PeggedIssuanceAdapter = {
   ethereum: {
@@ -468,13 +472,16 @@ const adapter: PeggedIssuanceAdapter = {
     ethereum: getCardanoSupply(),
   },
   anubi: {
+    // Bridged DAI is minted 1:1 against the Anubis bridge reserves on each source chain
     ethereum: sumMultipleBalanceFunctions(
       [
-        bridgedSupply("anubi", 18, [chainContracts.anubi.bridgedFromETH[0]]), // Anubis bridged DAI
-        bridgedSupply("anubi", 18, [chainContracts.anubi.bridgedFromETH[1]], "layerzero", "ethereum"), // LayerZero NativeOFT DAI
+        supplyLockedInBridge("ethereum", "0x6B175474E89094C44Da98b954EedeAC495271d0F", ANUBIS_BRIDGES, 18, "anubis"),
+        bridgedSupply("anubi", 18, chainContracts.anubi.bridgedFromETH, "layerzero", "ethereum"), // LayerZero NativeOFT
       ],
       "peggedUSD"
     ),
+    bsc: supplyLockedInBridge("bsc", "0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3", ANUBIS_BRIDGES, 18, "anubis"),
+    polygon: supplyLockedInBridge("polygon", "0x8f3Cf7ad23Cd3CaDbD9735AFf958023239c6A063", ANUBIS_BRIDGES, 18, "anubis"),
   },
 };
 

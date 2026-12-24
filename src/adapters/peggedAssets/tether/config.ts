@@ -410,7 +410,6 @@ export const chainContracts: ChainContracts = {
   },
   anubi: {
     bridgedFromETH: [
-      "0xdfb6a28bc6dc51fed17c27c880f2c66cdd040a3e", // Anubis bridged USDT (official bridge)
       "0xa0bd8b3d33718f623c5c1f1551b5b069f6a4f127", // LayerZero NativeOFT USDT
     ],
   },

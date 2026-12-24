@@ -223,7 +223,6 @@ export const chainContracts: ChainContracts = {
   },
   anubi: {
     bridgedFromETH: [
-      "0x83fd06f0846d9d90b3016bf670efe2e0b11cde14", // Anubis bridged DAI (official bridge)
       "0x9ab7638f85ecfb449cef84d11e2da69694b3b792", // LayerZero NativeOFT DAI
     ],
   },
