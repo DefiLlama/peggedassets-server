@@ -2020,6 +2020,9 @@ export const bridgeInfo = {
     name: "Elixir Bridge",
     link: "https://bridge.elixir.xyz/",
   },
+  bifrost: {
+    name: "Bifrost Bridge",
+  },
   anubis: {
     name: "Anubis Bridge",
   },

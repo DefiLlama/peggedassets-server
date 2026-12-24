@@ -5368,13 +5368,6 @@ export default [
     auditLinks: null,
     twitter: null,
     wiki: "https://docs.bifrostnetwork.com/eng.btcfi.one",
-    chainConfig: {
-      chains: {
-        bfc: {
-          issued: ["0x6906Ccda405926FC3f04240187dd4fAd5DF6d555"],
-        },
-      },
-    },
   },
   {
     id: "184",
