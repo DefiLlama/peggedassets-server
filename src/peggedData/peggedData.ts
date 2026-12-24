@@ -1598,13 +1598,14 @@ export default [
           bridgedFromCelo: ["0x977453366b8d205f5c9266b6ba271e850a814a50"],
         },
         polygon: {
+          issued: ["0x4D502d735B4C574B487Ed641ae87cEaE884731C7"], // native Mento deployment
           bridgedFromCelo: ["0x2f0173dFE97a7Dc670D5A10b35C4263cfEcFa853"],
         },
         solana: {
           bridgedFromCelo: ["7g166TuBmnoHKvS2PEkZx6kREZtbfjUxCHGWjCqoDXZv"],
         },
         monad: {
-          bridgedFromCelo: ["0x4D502d735B4C574B487Ed641ae87cEaE884731C7"],
+          issued: ["0x4D502d735B4C574B487Ed641ae87cEaE884731C7"], // native Mento deployment, not part of Celo supply
         },
       },
     },
@@ -7627,6 +7628,9 @@ export default [
         bsc: {
           issued: ["0xAB3dBcD9B096C3fF76275038bf58eAC10D22C61f"],
         },
+        avax: {
+          issued: ["0xca2671dcd031a72359f456c212f62a9bda737cd7"], // LayerZero OFT: YUSD is burned on the source chain, not locked
+        },
       },
     },
   },
@@ -8216,6 +8220,10 @@ export default [
       chains: {
         ethereum: {
           issued: ["0xc83e27f270cce0a3a3a29521173a83f402c1768b"],
+          unreleased: [
+            "0xced0e43eeebf37e49faaf064640b1fb228d18a12", // Quantoz treasury: unissued stock, sent 5M to the contract owner for burning on 2026-10-30
+            "0x284df7b9d9f471554e9257bd9b116189f7997d45", // contract owner, burns returned stock
+          ],
         },
         polygon: {
           issued: ["0xb291996477504506bf5f583102b5b5ea5d1e40e0"],
@@ -9001,6 +9009,7 @@ export default [
         ethereum: {
           issued: ["0x2c537e5624e4af88a7ae4060c022609376c8d0eb"],
           unreleased: [
+            "0x40ec5B33f54e0E8A33A975908C5BA1c14e5BbbDf", // Polygon PoS bridge: locked TRYB is counted on Polygon
             "0xd03846601b6b77965693741aAF296491Bc10A0EB", // treasury
             "0x8f58955bb4dff80f956b4683d29b62c984d4657f", // redemption / burn wallet
             "0xb4d3796a4f9b4b4181661ae0372bd8c604f34c65", // ops wallet
@@ -11441,6 +11450,20 @@ export default [
             "0x7e3022272b9d6386Eb36569c8E5b7a2457D48d5C", // Ripio distribution wallet: received the minting wallet's balances on 2026-11-11/12
           ],
         },
+        hyperliquid: {
+          issued: ["0xD76f5Faf6888e24D9F04Bf92a0c8B921FE4390e0"],
+          unreleased: [
+            "0xB6C9e6451A4B4F65249f60dE4fD12Da1088A2807", // Ripio minting wallet
+            "0x7e3022272b9d6386Eb36569c8E5b7a2457D48d5C", // Ripio distribution wallet: received the minting wallet's balances on 2026-11-11/12
+          ],
+        },
+        arc: {
+          issued: ["0xD76f5Faf6888e24D9F04Bf92a0c8B921FE4390e0"],
+          unreleased: [
+            "0xB6C9e6451A4B4F65249f60dE4fD12Da1088A2807", // Ripio minting wallet
+            "0x7e3022272b9d6386Eb36569c8E5b7a2457D48d5C", // Ripio distribution wallet: received the minting wallet's balances on 2026-11-11/12
+          ],
+        },
         wc: {
           issued: ["0xD76f5Faf6888e24D9F04Bf92a0c8B921FE4390e0"],
           unreleased: [
@@ -12927,7 +12950,10 @@ export default [
         },
         rbn: {
           issued: ["0xd2a530170D71a9Cfe1651Fb468E2B98F7Ed7456b"],
-        }
+        },
+        arc: {
+          issued: ["0xd2a530170d71a9cfe1651fb468e2b98f7ed7456b"],
+        },
       },
     },
   },
@@ -15692,6 +15718,7 @@ export default [
         morph: { issued: ["0xd687759f35bb747a29246a4b9495c8f52c49e00c"] },
         conflux: { issued: ["0x47a365e29697c700c75d58936b3d93a8a20a43c9"] },
         rbn: { issued: ["0xd687759f35bb747a29246a4b9495c8f52c49e00c"] },
+        ink: { issued: ["0xd687759f35bb747a29246a4b9495c8f52c49e00c"] },
         solana: { issued: ["AUDXrwm6dhhAw4aaXPemvS5ZJR7am2KUZ2axLL9TVff4"] },
       },
     },
