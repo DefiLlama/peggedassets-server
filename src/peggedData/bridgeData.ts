@@ -1805,6 +1805,10 @@ export const bridgeInfo = {
     name: "Allbridge",
     link: "https://allbridge.io/",
   },
+  alcorbridge: {
+    name: "Alcor Bridge",
+    link: "https://alcor.exchange",
+  },
   axelar: {
     name: "Axelar",
     link: "https://axelar.network/",
