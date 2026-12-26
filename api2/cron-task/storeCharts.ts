@@ -10,6 +10,7 @@ import { buildFxRateMap, lookupFxRate, pegTypeFxTicker } from "../../src/utils/f
 import { cache } from "../cache";
 import { storeRouteData } from "../file-cache";
 import { chainCacheSlug } from "../utils/cachePath";
+import { withLatestHourly } from "../utils/withLatestHourly";
 
 type TokenBalance = {
   [token: string]: number | undefined;
@@ -203,15 +204,10 @@ export function craftChartsResponse(
 
 
   function addToAssetCache(pegged: any) {
-    const { balance: lastBalance, balances } = peggedAssetsData[pegged.id]
-    let historicalBalance = { Items: balances } as any;
-    if (!historicalBalance.Items || historicalBalance.Items.length < 1) return undefined;
-
-    const lastDailyItem = historicalBalance.Items[historicalBalance.Items.length - 1];
-    if (lastBalance && lastBalance.SK > lastDailyItem.SK && lastDailyItem.SK + secondsInHour * 25 > lastBalance.SK) {
-      lastBalance.SK = lastDailyItem.SK;
-      historicalBalance.Items[historicalBalance.Items.length - 1] = lastBalance;
-    }
+    const { lastBalance, balances } = peggedAssetsData[pegged.id]
+    if (!balances || balances.length < 1) return undefined;
+    // the cache entry is { balances, lastBalance }; reading `balance` here left the latest hourly out of every chart
+    let historicalBalance = { Items: withLatestHourly(balances, lastBalance) } as any;
     const lastTimestamp = getClosestDayStartTimestamp(historicalBalance.Items[historicalBalance.Items.length - 1].SK);
     lastDailyTimestamp = Math.max(lastDailyTimestamp, lastTimestamp);
 
