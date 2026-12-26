@@ -736,10 +736,10 @@ const adapter: PeggedIssuanceAdapter = {
   algorand: {
     minted: algorandMinted(),
   },
-  // liquidchain: {
-  //   minted: liquidMinted(),
-  //   unreleased: usdtApiUnreleased("reserve_balance_liq"),
-  // },
+  liquid: {
+    minted: liquidMinted(),
+    unreleased: usdtApiUnreleased("reserve_balance_liq"),
+  },
   bittorrent: {
     ethereum: bridgedSupply(
       "bittorrent",
@@ -797,10 +797,6 @@ const adapter: PeggedIssuanceAdapter = {
     solana: terraSupply(chainContracts.terra.bridgedFromSol, 6),
     bsc: terraSupply(chainContracts.terra.bridgedFromBSC, 6),
     avax: terraSupply(chainContracts.terra.bridgedFromAvax, 6),
-  },
-  statemine: {
-    minted: usdtApiMinted("totaltokens_statemine"),
-    unreleased: usdtApiUnreleased("reserve_balance_statemine"),
   },
   astar: {
     ethereum: bridgedSupply("astar", 6, chainContracts.astar.bridgedFromETH),
