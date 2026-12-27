@@ -736,8 +736,12 @@ const adapter: PeggedIssuanceAdapter = {
   algorand: {
     minted: algorandMinted(),
   },
+  // minted and reserve both come from the one cached transparency response,
+  // so they fail together instead of leaving a one-sided (negative or
+  // reserve-less) circulation; totaltokens_liq matches blockstream's
+  // issued - burned for the asset
   liquid: {
-    minted: liquidMinted(),
+    minted: usdtApiMinted("totaltokens_liq"),
     unreleased: usdtApiUnreleased("reserve_balance_liq"),
   },
   bittorrent: {
