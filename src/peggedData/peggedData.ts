@@ -2142,6 +2142,7 @@ export default [
     pegMechanism: "crypto-backed",
     priceSource: "defillama",
     auditLinks: null,
+    deadFrom: "2026-12-25", // exploited: ~13.6M unbacked VST minted, supply was ~77k
     twitter: "https://twitter.com/vestafinance",
     wiki: "https://wiki.defillama.com/wiki/Vesta_Finance",
     chainConfig: {
