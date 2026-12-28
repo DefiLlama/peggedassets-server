@@ -2,6 +2,7 @@ import { PeggedIssuanceAdapter, Balances } from "../peggedAsset.type";
 import { sumSingleBalance } from "../helper/generalUtil";
 import { chains } from "@defillama/sdk";
 import { getTotalSupply, getTokenBalance } from "../helper/cardano";
+import { addChainExports } from "../helper/getSupply";
 
 const { cardano } = chains;
 
@@ -58,11 +59,18 @@ async function unreleased() {
   return balances;
 }
 
-const adapter: PeggedIssuanceAdapter = {
-  cardano: {
-    minted,
-    unreleased,
+// Minted natively on Ethereum, on top of the Cardano supply. The treasury/fee Safe is protocol-owned.
+const chainContracts = {
+  ethereum: {
+    issued: "0xd75647217206052f6090678905026aa374431563",
+    unreleased: ["0x7bCAbfB949267b50c1e865269f15e99809d83550"],
   },
 };
+
+const adapter: PeggedIssuanceAdapter = addChainExports(
+  chainContracts,
+  { cardano: { minted, unreleased } },
+  { decimals: 6 }
+);
 
 export default adapter;
