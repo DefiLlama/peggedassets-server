@@ -215,6 +215,15 @@ async function calcCirculating(
             JSON.stringify(peggedTokenBalance.bridges ?? {})
           );
           if (balance == null) {
+            if (
+              issuanceType === "minted" ||
+              issuanceType === "unreleased" ||
+              issuanceType === "circulating"
+            ) {
+              throw new Error(
+                `Pegged asset ${peggedAsset.name} on chain ${chain} has a null ${issuanceType}, refusing to publish a circulating amount computed without it`
+              );
+            }
             return;
           }
           if (issuanceType === "unreleased") {
