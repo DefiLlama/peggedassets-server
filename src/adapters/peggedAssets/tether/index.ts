@@ -1,6 +1,6 @@
 const sdk = require("@defillama/sdk");
 import { ChainApi, chains } from "@defillama/sdk";
-import { alcorBridgeSupply } from "../helper/antelope";
+import { alcorBridgeIssuance, alcorBridgeSupply } from "../helper/antelope";
 import { getTotalSupply as aptosGetTotalSupply, function_view } from "../helper/aptos";
 import { getTetherTransparency, sumMultipleBalanceFunctions, sumSingleBalance } from "../helper/generalUtil";
 import {
@@ -732,20 +732,17 @@ const adapter: PeggedIssuanceAdapter = {
     near: bridgedSupply("aurora", 6, chainContracts.aurora.bridgedFromNear),
   },
   telos: {
+    ...alcorBridgeIssuance("telos", "USDT"),
     ethereum: sumMultipleBalanceFunctions(
       [
         bridgedSupply("telos", 6, chainContracts.telos.bridgedFromETH),
-        alcorBridgeSupply("telos", "USDT"),
+        alcorBridgeSupply("telos", "USDT", "ethereum"),
       ],
       "peggedUSD"
     ),
   },
-  wax: {
-    ethereum: alcorBridgeSupply("wax", "USDT"),
-  },
-  proton: {
-    ethereum: alcorBridgeSupply("proton", "USDT"),
-  },
+  wax: alcorBridgeIssuance("wax", "USDT"),
+  proton: alcorBridgeIssuance("proton", "USDT"),
   algorand: {
     minted: algorandMinted(),
   },
