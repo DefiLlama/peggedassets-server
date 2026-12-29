@@ -2700,6 +2700,7 @@ export default [
     pegMechanism: "algorithmic",
     priceSource: "defillama",
     auditLinks: null,
+    deadFrom: "2026-12-25", // abandoned: supply went from 0.9M to 21.7M in one day
     twitter: "https://twitter.com/DontDieMeme",
     wiki: "https://wiki.defillama.com/wiki/DontDieMeme",
     deadUrl: true,
