@@ -11,6 +11,7 @@ import sluggifyPegged from "../../src/peggedAssets/utils/sluggifyPegged";
 import peggedAssets from "../../src/peggedData/peggedData";
 import * as sdk from "@defillama/sdk";
 import { normalizeChain } from "../../src/utils/normalizeChain";
+import { isDeadChain } from "../../src/utils/deadChains";
 import { CacheType, cache, clearOldCacheFiles, initCache, processQueuedCacheResets, resetCacheAssetsFromEnv, saveCache } from "../cache";
 import { storeRouteData } from "../file-cache";
 import { chainCacheSlug } from "../utils/cachePath";
@@ -23,7 +24,9 @@ import storeCharts, { craftChartsResponse, storeChartsPart2 } from "./storeChart
 import storePeggedPrices from "./storePeggedPrices";
 import { storeVolumesRoutes } from "./storeVolumes";
 
-run().catch(console.error).then(() => process.exit(0))
+if (require.main === module) {
+  run().catch(console.error).then(() => process.exit(0))
+}
 
 async function run() {
   // to ensure that we dont run out of disk space
@@ -99,7 +102,7 @@ async function run() {
             assetChainMap[id].add(nChain)
           }
           allChainsSet.add(nChain);
-          (chainData as any).tokens = removeEmptyItems((chainData as any).tokens)
+          (chainData as any).tokens = compactChainSeries(nChain, (chainData as any).tokens)
         }
         data.tokens = removeEmptyItems(data.tokens)
         await storeRouteData('stablecoin/' + id, data)
@@ -139,7 +142,7 @@ async function run() {
     for (const chain of [...allChainsSet]) {
       try {
         const data = await getChainData(chain)
-        const aggregatedNoDoublecounted = removeEmptyItems(await craftChartsResponse({ chain, assetChainMap, excludeDoublecounted: true }))
+        const aggregatedNoDoublecounted = compactChainSeries(chain, await craftChartsResponse({ chain, assetChainMap, excludeDoublecounted: true }))
         chainChartMap[sdk.chainUtils.getChainLabelFromKey(chain)] = aggregatedNoDoublecounted
         const chainSlug = chainCacheSlug(chain)
         await storeRouteData('stablecoincharts2/' + chainSlug, data)
@@ -152,14 +155,14 @@ async function run() {
     async function getChainData(chain: string) {
       let startTimestamp = undefined
       chain = chain === frontendKey ? 'all' : chain
-      const aggregated = removeEmptyItems(await craftChartsResponse({ chain, startTimestamp, assetChainMap}))
+      const aggregated = compactChainSeries(chain, await craftChartsResponse({ chain, startTimestamp, assetChainMap}))
       const breakdown: any = {}
 
       for (const [peggedAsset, chainMap] of Object.entries(assetChainMap)) {
         if (chain !== 'all' && !(chainMap as any).has(chain)) continue
         const allPeggedAssetsData = await craftChartsResponse({ chain, peggedID: peggedAsset, startTimestamp, assetChainMap })
         if (chain === 'all') recentProtocolData[peggedAsset] = allPeggedAssetsData.slice(-32)
-        breakdown[peggedAsset] = removeEmptyItems(allPeggedAssetsData)
+        breakdown[peggedAsset] = compactChainSeries(chain, allPeggedAssetsData)
       }
 
       return { aggregated, breakdown, doublecountedIds }
@@ -186,8 +189,14 @@ async function storeStablecoinChains() {
   await storeRouteData('stablecoinchains', craftStablecoinChainsResponse())
 }
 
+// Dead chains legitimately hold 0 and would otherwise disappear from the series,
+// creating holes in the chart. Keep their zero-valued days; compact only live chains.
+export function compactChainSeries(chain: string, items: any[]) {
+  return isDeadChain(chain) ? items : removeEmptyItems(items)
+}
+
 // filter out empty items from array but retain the last item as is
-function removeEmptyItems(array: any[] = []) {
+export function removeEmptyItems(array: any[] = []) {
   if (array.length < 2) return array
   const last = array[array.length - 1]
   let items = array.slice(0, array.length - 1)
