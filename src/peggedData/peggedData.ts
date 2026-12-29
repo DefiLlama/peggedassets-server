@@ -6003,18 +6003,22 @@ export default [
         },
         avax: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"], // Agora premint wallet: minted, not yet distributed
         },
         ethereum: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"],
         },
         mantle: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
         },
         polygon: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"],
         },
         arbitrum: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"],
         },
         core: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
@@ -6033,9 +6037,11 @@ export default [
         },
         katana: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"],
         },
         monad: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"],
         },
         plasma: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
