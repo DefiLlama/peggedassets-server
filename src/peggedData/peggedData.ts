@@ -8185,10 +8185,18 @@ export default [
       chains: {
         ethereum: {
           issued: ["0x8df723295214ea6f21026eeeb4382d475f146f9f"],
+          unreleased: [
+            "0xced0e43eeebf37e49faaf064640b1fb228d18a12", // Quantoz treasury: unissued stock, sent 1M to the contract owner for burning on 2026-10-30
+            "0x284df7b9d9f471554e9257bd9b116189f7997d45", // contract owner, burns returned stock
+          ],
         },
         polygon: {
           bridgedFromETH: ["0xd571edb2ef29df10fcd6200fd6d0ed2389983db3"],
           bridge: "layerzero",
+          unreleased: [
+            "0xced0e43eeebf37e49faaf064640b1fb228d18a12", // Quantoz treasury: inventory bridged from Ethereum, not released
+            "0x84e8d731fcbe186b803db51e9e58142083417929", // contract owner, burns returned stock
+          ],
         },
         ripple: {
           issued: [
