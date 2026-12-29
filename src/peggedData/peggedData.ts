@@ -15988,6 +15988,11 @@ export default [
           issued: ["0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022"],
           unreleased: ["0x6276574099716b9be687db1eB9A5005fe28F380e"],
         },
+        robinhood: {
+          issued: ["0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022"],
+          unreleased: ["0x6276574099716b9be687db1eB9A5005fe28F380e"],
+        },
       },
     },
-  ] as PeggedAsset[];
+  },
+] as PeggedAsset[];
