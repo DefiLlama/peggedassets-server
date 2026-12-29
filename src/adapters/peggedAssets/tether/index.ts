@@ -3,7 +3,7 @@ import { ChainApi, chains } from "@defillama/sdk";
 import { getTotalSupply as aptosGetTotalSupply, function_view } from "../helper/aptos";
 import { getTetherTransparency, sumMultipleBalanceFunctions, sumSingleBalance } from "../helper/generalUtil";
 import {
-  ANUBIS_BRIDGES,  
+  ANUBIS_BRIDGES,
   ANYCHAIN_BRIDGES,
   algorandGetBalance,
   algorandGetTotalSupply,
