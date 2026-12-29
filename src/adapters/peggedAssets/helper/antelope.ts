@@ -87,26 +87,35 @@ const SOURCE_NAMES: Record<string, string> = {
   tron: "Tron",
 };
 
-// Every source chain's share of all that is locked, read once per run.
-const shares: Partial<Record<AlcorSymbol, Promise<Record<string, number>>>> = {};
+// All entries of one run share one read of the vaults and one of each supply, so their parts add up to a single
+// snapshot. It expires, as the process may outlive the run.
+const SNAPSHOT_MS = 10 * 60 * 1000;
+const snapshots: Record<string, { at: number; value: Promise<any> }> = {};
 
-function vaultShares(symbol: AlcorSymbol): Promise<Record<string, number>> {
-  if (!shares[symbol]) {
-    shares[symbol] = (async () => {
-      const locked = await Promise.all(
-        Object.entries(VAULTS[symbol]).map(
-          async ([source, read]) => [source, Number(await retry(read, { retries: 3 }))] as [string, number]
-        )
-      );
-      const bad = locked.find(([, value]) => !Number.isFinite(value));
-      if (bad) throw new Error(`Alcor Bridge: no ${symbol} balance of the ${bad[0]} vault`);
-      const total = locked.reduce((sum, [, value]) => sum + value, 0);
-      return Object.fromEntries(locked.map(([source, value]) => [source, value / total]));
-    })();
-    // a failed read must not stay cached for the caller's next try
-    shares[symbol]!.catch(() => delete shares[symbol]);
-  }
-  return shares[symbol]!;
+function snapshot<T>(key: string, read: () => Promise<T>): Promise<T> {
+  const last = snapshots[key];
+  if (last && Date.now() - last.at < SNAPSHOT_MS) return last.value;
+  const next = { at: Date.now(), value: read() };
+  snapshots[key] = next;
+  // a failed read must not stay cached for the caller's next try
+  next.value.catch(() => {
+    if (snapshots[key] === next) delete snapshots[key];
+  });
+  return next.value;
+}
+
+// Every source chain's share of all that is locked.
+async function vaultShares(symbol: AlcorSymbol): Promise<Record<string, number>> {
+  const locked = await Promise.all(
+    Object.entries(VAULTS[symbol]).map(
+      async ([source, read]) => [source, Number(await retry(read, { retries: 3 }))] as [string, number]
+    )
+  );
+  const bad = locked.find(([, value]) => !Number.isFinite(value));
+  if (bad) throw new Error(`Alcor Bridge: no ${symbol} balance of the ${bad[0]} vault`);
+  const total = locked.reduce((sum, [, value]) => sum + value, 0);
+  // nothing locked: no shares to split by
+  return Object.fromEntries(locked.map(([source, value]) => [source, total > 0 ? value / total : 0]));
 }
 
 async function mintedSupply(chain: AntelopeChain, symbol: AlcorSymbol): Promise<number> {
@@ -127,7 +136,12 @@ async function mintedSupply(chain: AntelopeChain, symbol: AlcorSymbol): Promise<
 export function alcorBridgeSupply(chain: AntelopeChain, symbol: AlcorSymbol, source: string) {
   return async function () {
     const balances = {} as Balances;
-    const [supply, share] = await Promise.all([mintedSupply(chain, symbol), vaultShares(symbol)]);
+    const [supply, share] = await Promise.all([
+      snapshot(`${chain} ${symbol} supply`, () => mintedSupply(chain, symbol)),
+      snapshot(`${symbol} shares`, () => vaultShares(symbol)),
+    ]);
+    if (supply > 0 && Object.values(share).every((part) => part === 0))
+      throw new Error(`Alcor Bridge: ${supply} ${symbol} on ${chain}, but its vaults are empty`);
     sumSingleBalance(balances, "peggedUSD", supply * share[source], "alcorbridge", false, SOURCE_NAMES[source]);
     return balances;
   };
