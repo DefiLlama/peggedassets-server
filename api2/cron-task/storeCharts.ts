@@ -10,6 +10,7 @@ import { buildFxRateMap, lookupFxRate, pegTypeFxTicker } from "../../src/utils/f
 import { cache } from "../cache";
 import { storeRouteData } from "../file-cache";
 import { chainCacheSlug } from "../utils/cachePath";
+import { servedLastBalance } from "../utils/servedLastBalance";
 
 type TokenBalance = {
   [token: string]: number | undefined;
@@ -74,15 +75,13 @@ async function getPeggedAssetsData() {
       const newItems = await getHistoricalValues(dailyPeggedBalances(pegged.id), highestSK)
       allBalances.push(...newItems)
     }
+    // remove all Terra data after the depeg timestamp, before picking lastBalance so it matches the chart
+    const balances = pegged.id === '3' ? allBalances.filter((item: any) => item.SK <= 1655891865) : allBalances
     cache.peggedAssetsData[pegged.id] = {
-      balances: allBalances,
-      lastBalance
+      balances,
+      lastBalance: servedLastBalance(pegged, lastBalance, balances),
     }
   }))
-
-  // remove all Terra data after the depeg timestamp
-  cache.peggedAssetsData['3'].balances = cache.peggedAssetsData['3'].balances
-    .filter((item: any) => item.SK <= 1655891865)
 
   replaceAvalanceAvax(cache.peggedAssetsData) // convert all 'avalanche' keys to 'avax'
   return cache.peggedAssetsData
