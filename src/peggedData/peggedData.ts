@@ -5415,6 +5415,7 @@ export default [
     pegMechanism: "crypto-backed",
     priceSource: "defillama",
     auditLinks: "https://docs.gyro.finance/gyroscope-protocol/audit-reports",
+    deadFrom: "2026-01-30", // exploited via GydL1CCIPEscrow; backing drained and GYD/pools paused
     twitter: "https://twitter.com/gyrostable",
     wiki: "https://docs.gyro.finance/",
     chainConfig: {
