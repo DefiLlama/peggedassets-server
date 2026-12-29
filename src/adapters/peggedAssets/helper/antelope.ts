@@ -136,12 +136,18 @@ async function mintedSupply(chain: AntelopeChain, symbol: AlcorSymbol): Promise<
 export function alcorBridgeSupply(chain: AntelopeChain, symbol: AlcorSymbol, source: string) {
   return async function () {
     const balances = {} as Balances;
+    const supplyKey = `${chain} ${symbol} supply`;
+    const sharesKey = `${symbol} shares`;
     const [supply, share] = await Promise.all([
-      snapshot(`${chain} ${symbol} supply`, () => mintedSupply(chain, symbol)),
-      snapshot(`${symbol} shares`, () => vaultShares(symbol)),
+      snapshot(supplyKey, () => mintedSupply(chain, symbol)),
+      snapshot(sharesKey, () => vaultShares(symbol)),
     ]);
-    if (supply > 0 && Object.values(share).every((part) => part === 0))
+    if (supply > 0 && Object.values(share).every((part) => part === 0)) {
+      // one of the reads is wrong: the next try reads both again
+      delete snapshots[supplyKey];
+      delete snapshots[sharesKey];
       throw new Error(`Alcor Bridge: ${supply} ${symbol} on ${chain}, but its vaults are empty`);
+    }
     sumSingleBalance(balances, "peggedUSD", supply * share[source], "alcorbridge", false, SOURCE_NAMES[source]);
     return balances;
   };
