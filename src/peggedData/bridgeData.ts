@@ -2026,6 +2026,9 @@ export const bridgeInfo = {
   anubis: {
     name: "Anubis Bridge",
   },
+  anychain: {
+    name: "AnyChain Bridge",
+  },
   layerzero: {
     name: "LayerZero",
     link: "https://layerzero.network/",

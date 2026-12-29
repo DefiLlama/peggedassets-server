@@ -4,6 +4,7 @@ import { getTotalSupply as aptosGetTotalSupply, function_view } from "../helper/
 import { getTetherTransparency, sumMultipleBalanceFunctions, sumSingleBalance } from "../helper/generalUtil";
 import {
   ANUBIS_BRIDGES,
+  ANYCHAIN_BRIDGES,
   algorandGetBalance,
   algorandGetTotalSupply,
   bridgedSupply,
@@ -1098,6 +1099,15 @@ const adapter: PeggedIssuanceAdapter = {
     ),
     bsc: supplyLockedInBridge("bsc", "0x55d398326f99059fF775485246999027B3197955", ANUBIS_BRIDGES, 18, "anubis"),
     polygon: supplyLockedInBridge("polygon", "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", ANUBIS_BRIDGES, 6, "anubis"),
+  },
+  anc: {
+    // USDT on AnyChain (0x0c7B197F6AA88375C2b4921271cF66e574D364a3) is pre-minted and held by the AnyChain bridge,
+    // which releases it 1:1 against USDT locked in the same bridge contract on each source chain
+    bsc: supplyLockedInBridge("bsc", "0x55d398326f99059fF775485246999027B3197955", ANYCHAIN_BRIDGES, 18, "anychain"),
+    ethereum: supplyLockedInBridge("ethereum", "0xdAC17F958D2ee523a2206206994597C13D831ec7", ANYCHAIN_BRIDGES, 6, "anychain"),
+    polygon: supplyLockedInBridge("polygon", "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", ANYCHAIN_BRIDGES, 6, "anychain"),
+    optimism: supplyLockedInBridge("optimism", "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58", ANYCHAIN_BRIDGES, 6, "anychain"),
+    avax: supplyLockedInBridge("avax", "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7", ANYCHAIN_BRIDGES, 6, "anychain"),
   },
 };
 
