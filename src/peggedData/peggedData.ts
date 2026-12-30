@@ -10324,6 +10324,7 @@ export default [
       chains: {
         ethereum: {
           issued: ["0x07041776f5007ACa2A54844F50503a18A72A8b68"],
+          unreleased: ["0xad95327b6fe075e58adff44d570d372946a92879"],
         },
       },
     },
