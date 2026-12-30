@@ -15547,7 +15547,7 @@ export default [
     description:
       "Meli Dólar is a US dollar stablecoin issued by a Mercado Libre subsidiary and offered to Mercado Pago users in Brazil, Mexico and Chile. The tokens are held in Mercado Pago's custodial wallets on behalf of users.",
     mintRedeemDescription:
-      "Mercado Pago users buy and sell Meli Dólar inside the Mercado Pago app; the issuer mints and burns the tokens on Ethereum.",
+      "Mercado Pago users buy and sell Meli Dólar inside the Mercado Pago app; the issuer issues the tokens on Ethereum and Polygon.",
     onCoinGecko: "false",
     gecko_id: "meli-dolar",
     cmcId: null,
@@ -15560,6 +15560,7 @@ export default [
     chainConfig: {
       chains: {
         ethereum: { issued: ["0x9d64324644Cf6dEb25731c7344CE9eF6607a7a47"], unreleased: ["0x98B53315d1aAbE39D562C45D3f3C458DDC9F3f28"] },
+        polygon: { issued: ["0x9d64324644Cf6dEb25731c7344CE9eF6607a7a47"], unreleased: ["0x98B53315d1aAbE39D562C45D3f3C458DDC9F3f28"] },
       },
     },
   },
