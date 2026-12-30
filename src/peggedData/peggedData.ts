@@ -15939,4 +15939,29 @@ export default [
     wiki: null,
     module: "virtue-usd",
   },
+  {
+    id: "519",
+    name: "RDUSD",
+    address: "hsk:0x578C4bF8bD63CD5E6B3AFBb1e8E5769E27C1f0a1",
+    symbol: "RDUSD",
+    url: "https://www.anchorage.com",
+    description:
+      "RDUSD is a US dollar stablecoin issued by Anchorage Digital Bank, N.A. in partnership with RD Technologies, backed by US dollar reserves. No public attestation or reserve report is available yet.",
+    mintRedeemDescription:
+      "Authorized clients of Anchorage Digital Bank, N.A. mint RDUSD by depositing US dollars and redeem it for US dollars at 1:1.",
+    onCoinGecko: "false",
+    gecko_id: "rdusd",
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "fiat-backed",
+    priceSource: "defillama",
+    auditLinks: null,
+    twitter: "https://x.com/Anchorage",
+    wiki: null,
+    chainConfig: {
+      chains: {
+        hsk: { issued: ["0x578C4bF8bD63CD5E6B3AFBb1e8E5769E27C1f0a1"] },
+      },
+    },
+  },
 ] as PeggedAsset[];
