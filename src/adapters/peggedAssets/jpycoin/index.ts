@@ -10,7 +10,10 @@ const issuerWallets = [
 
 const chainContracts = {
   ethereum: {
-    issued: ["0xe7c3d8c9a439fede00d2600032d5db0be71c3c29"],
+    issued: [
+      "0xe7c3d8c9a439fede00d2600032d5db0be71c3c29",
+      "0x2370f9d504c7a6e775bf6e14b3f12846b594cd53", // JPYC v1, held by the Polygon PoS bridge
+    ],
     unreleased: issuerWallets,
   },
   avax: {
