@@ -525,9 +525,10 @@ export async function algorandGetBalance(assetId: string | number, account: stri
 }
 
 function getUnreleased({
-  issued, pegType = "peggedUSD", unreleased, reserves,
-}: { issued: string[] | string, pegType: PeggedAssetType, issuedABI: string, unreleased: string[] | string, reserves: any }) {
+  issued, pegType = "peggedUSD", unreleased, reserves, bridgedFromETH,
+}: { issued: string[] | string, pegType: PeggedAssetType, issuedABI: string, unreleased: string[] | string, reserves: any, bridgedFromETH?: string[] | string }) {
   return async (api: ChainApi) => {
+    if (!issued && bridgedFromETH) issued = bridgedFromETH;
     if (!unreleased && reserves) unreleased = reserves;
     const balances = {} as Balances;
     if (typeof issued === "string") issued = [issued];
