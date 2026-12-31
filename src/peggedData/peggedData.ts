@@ -15975,4 +15975,29 @@ export default [
     wiki: null,
     module: "virtue-usd",
   },
+  {
+    id: "519",
+    name: "NaraUSD",
+    address: "0x5C6263904CCFD3Bcf1aAa6e7063dDd29743b3Bb7",
+    symbol: "NaraUSD",
+    url: "https://www.nara.io",
+    description:
+      "NaraUSD is a US dollar token on Ethereum backed by a mix of on-chain and off-chain assets. On-chain: Midas mGLO, Invesco (Superstate) USTB, a BlackOpal credit vault share and stablecoins, held in Safe 0xaB05c0DB9D26e96A9dcEDCAFCA23341316F6fe6F, plus a stablecoin insurance fund in Safe 0x0C56A5471b7A0505f38C0308d932cb18a1d04163. Off-chain: short-term payment financing through Zynk (value from the Zynk Orbit API) and FX settlement financing through OpenFX (value reported by Nara, no public feed). There is no public third-party attestation of the off-chain positions. The breakdown is published at app.nara.io/transparency.",
+    mintRedeemDescription:
+      "Users with a valid Keyring credential mint NaraUSD with USDC or USDT. Redemption also needs the credential; it is paid from liquid collateral when there is enough, and otherwise waits in a queue that Nara completes.",
+    onCoinGecko: "false",
+    gecko_id: "narausd",
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "crypto-backed",
+    priceSource: "defillama",
+    auditLinks: ["https://docs.nara.io/resources/code-audits"],
+    twitter: "https://x.com/nara_usd",
+    wiki: "https://docs.nara.io",
+    chainConfig: {
+      chains: {
+        ethereum: { issued: ["0x5C6263904CCFD3Bcf1aAa6e7063dDd29743b3Bb7"] },
+      },
+    },
+  },
 ] as PeggedAsset[];
