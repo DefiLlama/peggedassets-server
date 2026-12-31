@@ -49,6 +49,15 @@ export async function getTokenSupply(token: string): Promise<number> {
   return normalized;
 }
 
+// balance of `owner` in whole units (0 when it holds none)
+export async function getTokenBalance(token: string, owner: string): Promise<number> {
+  const [balance, { decimals }] = await Promise.all([
+    sui.getBalance({ owner, coinType: token }),
+    sui.getTokenSupply({ coinType: token }),
+  ]);
+  return Number(balance) / 10 ** decimals;
+}
+
 // Wormhole keeps a wrapped coin's TreasuryCap inside the token bridge's WrappedAsset, so coinMetadata
 // (and the decommissioned suix_getTotalSupply) don't expose its supply. The WrappedAsset is a dynamic
 // field on the token registry, which is the `token_registry` field of the bridge state object

@@ -562,6 +562,16 @@ function getUnreleased({
       return balances;
     }
 
+    if (api.chain === 'sui') {
+      for (const token of issued) {
+        for (const account of unreleased) {
+          const balance = await sui.getTokenBalance(token, account)
+          sumSingleBalance(balances, pegType, balance);
+        }
+      }
+      return balances;
+    }
+
     if (api.chain === 'ripple') {
       // issued: "<currencyCode>.<issuerAddress>"; unreleased: the issuer's own XRPL accounts holding that token
       for (const token of issued) {
