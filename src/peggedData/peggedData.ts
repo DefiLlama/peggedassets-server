@@ -7617,6 +7617,10 @@ export default [
         },
         stellar: {
           issued: ["CANKBYNNAYKEZXLB655F2UPNTAZFK5HILZUXL7ZTFR3NF6LKDSVY7KFH"],
+          unreleased: [
+            // inventory since 2026-11-18, the wallet the old Stellar inventory moved its EURCV to
+            "GC2T6GPNRCLJDHHDEEYXI2HJJG4PWIVHBMHGUVCHGATMLEAOLIZD2V4Q",
+          ],
         },
       },
     },

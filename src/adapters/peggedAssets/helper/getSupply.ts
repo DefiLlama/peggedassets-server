@@ -583,6 +583,17 @@ function getUnreleased({
       return balances;
     }
 
+    if (api.chain === 'stellar') {
+      // issued: "CODE:ISSUER" or a SAC contract id; unreleased: classic accounts holding that asset
+      for (const token of issued) {
+        for (const account of unreleased) {
+          const balance = await stellar.getTokenBalance(token, account)
+          sumSingleBalance(balances, pegType, balance);
+        }
+      }
+      return balances;
+    }
+
     if (api.chain === 'tron') {
       for (const token of issued) {
         for (const reserve of unreleased) {
