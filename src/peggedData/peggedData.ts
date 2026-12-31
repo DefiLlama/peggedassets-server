@@ -5996,25 +5996,27 @@ export default [
     twitter: "https://x.com/withAUSD",
     wiki: null,
     chainConfig: {
+      // unreleased: AUSD Agora has minted but not sold, which it excludes from circulation (api.agora.finance/v0/metrics)
       decimals: 6,
       chains: {
         sui: {
           issued: ["0x2053d08c1e2bd02791056171aab0fd12bd7cd7efad2ab8f6b9c8902f14df2ff2::ausd::AUSD"],
+          unreleased: ["0x1e576e380e96b1dd65775a6cf51a363da41dd1b69e29ae455951220ccdc323da", "0x7b526a044f42de65a74ea89f4b938ec734a02f5d5434122a0639fc0f0cc63126"],
         },
         avax: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
-          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"], // Agora premint wallet: minted, not yet distributed
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5", "0xa02318f858128c8d2048ef47171249e9b4a0deda", "0x12A0d0F4Ea75A01C69eD6bfD20aa7d1ef1550458"], // Agora wallet, old wallet, AUSD/USDC swap pool
         },
         ethereum: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
-          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"],
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5", "0xa02318f858128c8d2048ef47171249e9b4a0deda", "0xa19d9d64ece53a3a85e2c30725d31d09bec157a9"], // Agora wallet, old wallet, AUSD/USDC swap pool
         },
         mantle: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
         },
         polygon: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
-          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"],
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5", "0xa02318f858128c8d2048ef47171249e9b4a0deda", "0x1E0D1a788dE8446AA17Aa2f59927BF0B4D11c243"], // Agora wallet, old wallet, AUSD/USDC swap pool
         },
         arbitrum: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
@@ -6025,6 +6027,7 @@ export default [
         },
         bsc: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
+          unreleased: ["0xa02318f858128c8d2048ef47171249e9b4a0deda"],
         },
         imx: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
@@ -6034,14 +6037,15 @@ export default [
         },
         solana: {
           issued: ["AUSD1jCcCyPLybk1YnvPWsHQSrZ46dxwoMniN4N2UEB9"],
+          unreleased: ["3esMjsvPw5u6vLg1dvim9L88hdrVj2xqsAcqn5JGkdVB"],
         },
         katana: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
-          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"],
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5", "0xa02318f858128c8d2048ef47171249e9b4a0deda"],
         },
         monad: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
-          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5"],
+          unreleased: ["0x080f646713Bce0dA8c08770D407818De47639cF5", "0xa02318f858128c8d2048ef47171249e9b4a0deda", "0xf33286E3222D1c829dACeac48c0Ec651F6452470"], // Agora wallet, old wallet, AUSD/USDC swap pool
         },
         plasma: {
           issued: ["0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a"],
