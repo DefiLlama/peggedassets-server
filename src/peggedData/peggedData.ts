@@ -9808,7 +9808,10 @@ export default [
       chains: {
         ethereum: {
           issued: ["0xab5eb14c09d416f0ac63661e57edb7aecdb9befa"],
-          unreleased: ["0x24932A15c8871eE8f0bbF7f50C82984151C0C941"],
+          unreleased: [
+            "0x24932A15c8871eE8f0bbF7f50C82984151C0C941", // Metronome Synth Inventory multisig
+            "0x4C73F025a1947ec770327B9956Fc61f535F72C22", // idle MSUSD in the vamsUSD pool, minted into it by Metronome's AMO contract, which owns 99.99% of it
+          ],
         },
         optimism: {
           issued: ["0x9dabae7274d28a45f0b65bf8ed201a5731492ca0"],
