@@ -1,4 +1,5 @@
 const sdk = require("@defillama/sdk");
+import { alcorBridgeIssuance, alcorBridgeSupply } from "../helper/antelope";
 import { getTotalSupply as aptosGetTotalSupply, function_view } from "../helper/aptos";
 import { getTotalSupply } from "../helper/cardano";
 import {
@@ -644,8 +645,17 @@ const adapter: PeggedIssuanceAdapter = {
     ethereum: bridgedSupply("meter", 6, chainContracts.meter.bridgedFromETH),
   },
   telos: {
-    ethereum: bridgedSupply("telos", 6, chainContracts.telos.bridgedFromETH),
+    ...alcorBridgeIssuance("telos", "USDC"),
+    ethereum: sumMultipleBalanceFunctions(
+      [
+        bridgedSupply("telos", 6, chainContracts.telos.bridgedFromETH),
+        alcorBridgeSupply("telos", "USDC", "ethereum"),
+      ],
+      "peggedUSD"
+    ),
   },
+  wax: alcorBridgeIssuance("wax", "USDC"),
+  proton: alcorBridgeIssuance("proton", "USDC"),
   milkomeda: {
     ethereum: bridgedSupply(
       "milkomeda",
