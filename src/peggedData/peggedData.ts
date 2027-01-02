@@ -2033,13 +2033,6 @@ export default [
     auditLinks: null,
     twitter: "https://twitter.com/beanstalkfarms",
     wiki: "https://wiki.defillama.com/wiki/Beanstalk",
-    chainConfig: {
-      chains: {
-        ethereum: {
-          issued: ["0xBEA0000029AD1c77D3d5D23Ba2D8893dB9d1Efab"],
-        },
-      },
-    },
   },
   {
     id: "68",
