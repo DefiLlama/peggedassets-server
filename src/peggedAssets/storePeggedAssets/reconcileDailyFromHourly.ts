@@ -59,7 +59,7 @@ function completenessPenalty(doc?: PeggedDoc): number {
       for (const [kk, vv] of Object.entries(obj as Record<string, unknown>)) {
         if (kk === "bridges") continue;
         if (vv === null) bad += 1;
-        else if (typeof vv === "number" && (!Number.isFinite(vv) || vv === 0)) bad += 1;
+        else if (typeof vv === "number" && !Number.isFinite(vv)) bad += 1;
       }
     }
   }
