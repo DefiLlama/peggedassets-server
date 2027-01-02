@@ -12547,9 +12547,11 @@ export default [
       chains: {
         ethereum: {
           issued: ["0xace8e719899f6e91831b18ae746c9a965c2119f1"],
+          unreleased: ["0x3312cc371Fe0Dd5171878630A1E5cf69778E8fa5"], // Ondo settlement Safe
         },
         bsc: {
           issued: ["0x1f8955e640cbd9abc3c3bb408c9e2e1f5f20dfe6"],
+          unreleased: ["0xb33a6bdf4192ebd826ee14967c48f08d3b889fad"], // Ondo settlement Safe
         },
       },
     },
