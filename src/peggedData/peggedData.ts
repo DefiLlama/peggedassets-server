@@ -15976,4 +15976,60 @@ export default [
     wiki: null,
     module: "virtue-usd",
   },
+{
+    id: "519",
+    name: "Tenter USD",
+    symbol: "TNUSD",
+    address: "bsc:0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022",
+    url: "https://tenter.app",
+    twitter: "https://x.com/TENTERUSDT",
+    wiki: "https://github.com/TENTERUSDT/Tenter-TNUSD-protocol",
+    description:
+      "Tenter USD (TNUSD) is a USD-pegged stablecoin (6 decimals, UUPS upgradeable) issued by Tenter Holding Inc. (Miami, FL; FinCEN MSB BSA ID 31000346623839, Tracking MRX26-00014912).",
+    mintRedeemDescription:
+      "Minting, redemption, and peg stability mechanics operate via TenterPSM_V3; governance is administered through Safe multisig 0x6276574099716b9be687db1eB9A5005fe28F380e.",
+    onCoinGecko: "false",
+    gecko_id: "tenter-usd",
+    cmcId: null,
+    pegType: "peggedUSD",
+    pegMechanism: "fiat-backed",
+    priceSource: "defillama",
+    auditLinks: [],
+    chainConfig: {
+      chains: {
+        bsc: {
+          issued: ["0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022"],
+          unreleased: ["0x6276574099716b9be687db1eB9A5005fe28F380e"],
+        },
+        ethereum: {
+          issued: ["0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022"],
+          unreleased: ["0x6276574099716b9be687db1eB9A5005fe28F380e"],
+        },
+        base: {
+          issued: ["0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022"],
+          unreleased: ["0x6276574099716b9be687db1eB9A5005fe28F380e"],
+        },
+        polygon: {
+          issued: ["0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022"],
+          unreleased: ["0x6276574099716b9be687db1eB9A5005fe28F380e"],
+        },
+        arbitrum: {
+          issued: ["0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022"],
+          unreleased: ["0x6276574099716b9be687db1eB9A5005fe28F380e"],
+        },
+        optimism: {
+          issued: ["0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022"],
+          unreleased: ["0x6276574099716b9be687db1eB9A5005fe28F380e"],
+        },
+        avax: {
+          issued: ["0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022"],
+          unreleased: ["0x6276574099716b9be687db1eB9A5005fe28F380e"],
+        },
+        robinhood: {
+          issued: ["0x5cf4D0F64B2a4FF79775a5a4c63308fe20B76022"],
+          unreleased: ["0x6276574099716b9be687db1eB9A5005fe28F380e"],
+        },
+      },
+    },
+  },
 ] as PeggedAsset[];
